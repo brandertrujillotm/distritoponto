@@ -15,6 +15,21 @@ const {
 	image = 'https://distritoponto.me/images/ponto-portada-2026.jpg',
 	canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href,
 } = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navLinks = [
+	{ href: '/', label: 'Pontó' },
+	{ href: '/identidad', label: 'Identidad' },
+	{ href: '/propuestas', label: 'Propuestas' },
+	{ href: '/diagnostico', label: 'Diagnóstico' },
+	{ href: '/participa', label: 'Participa' },
+];
+
+const isActive = (href: string) => {
+	const normalized = href.replace(/\/$/, '') || '/';
+	return currentPath === normalized;
+};
 ---
 
 <!doctype html>
@@ -22,9 +37,17 @@ const {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/png" href="/favicon.png?v=3" />
+		<link rel="apple-touch-icon" href="/favicon.png?v=3" />
 		<meta name="generator" content={Astro.generator} />
+
+		<!-- Inter como respaldo web para SF Pro Display en sistemas no-Apple -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
 
 		<!-- SEO y Metadatos Dinámicos -->
 		<title>{title}</title>
@@ -36,79 +59,253 @@ const {
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://distritoponto.me/" />
-		<meta property="og:image" content="https://distritoponto.me/images/ponto-portada-2026.jpg" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:image" content={image} />
 		<meta property="og:image:alt" content="Distrito de Pontó - Pukapacha" />
 		<meta property="og:locale" content="es_PE" />
 		<meta property="og:site_name" content="Distrito de Pontó - Pukapacha" />
 
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:url" content="https://distritoponto.me/" />
+		<meta name="twitter:url" content={canonicalURL} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content="https://distritoponto.me/images/ponto-portada-2026.jpg" />
+		<meta name="twitter:image" content={image} />
 
 		<!-- View Transitions -->
 		<ViewTransitions />
 	</head>
-	<body class="flex min-h-screen flex-col bg-[#faf6f2] text-stone-900 antialiased selection:bg-orange-600 selection:text-white">
-		<header class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 shadow-2xs backdrop-blur-md">
-			<div class="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
-				<a href="/" class="group flex flex-col justify-center" aria-label="Pontó - Pukapacha, inicio">
-					<span class="font-serif italic text-3xl font-bold text-red-600 transition-colors duration-200 group-hover:text-red-700 leading-none sm:text-4xl">Pontó</span>
-					<span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1">Pukapacha · Tierra Colorada</span>
+	<body class="flex min-h-screen flex-col bg-white text-[#1D1D1F] antialiased selection:bg-[#A43025] selection:text-white">
+		<!-- Navbar fijo de 48px estilo exacto apple.com: glassmorphism puro y cero bordes duros -->
+		<header id="apple-global-nav" class="apple-navbar fixed inset-x-0 top-0 z-50">
+			<div class="mx-auto flex h-full max-w-[1024px] items-center justify-between px-5 md:justify-center md:px-6">
+				<!-- Marca minimalista en móvil -->
+				<a
+					href="/"
+					aria-current={isActive('/') ? 'page' : undefined}
+					class:list={[
+						'text-[15px] font-semibold tracking-[-0.02em] transition-colors duration-200 md:hidden',
+						isActive('/') ? 'text-[#A43025]' : 'text-[#1D1D1F] hover:text-[#A43025]',
+					]}
+					aria-label="Pontó"
+				>
+					Pontó
 				</a>
-				<nav class="hidden items-center gap-1 text-sm font-bold text-slate-800 md:flex lg:gap-2" aria-label="Navegación principal">
-					<a href="/" class="rounded-lg px-3 py-2 text-slate-800 transition-colors duration-200 hover:text-red-600 hover:bg-slate-50 focus:outline-2 focus:outline-offset-2 focus:outline-red-500">Inicio</a>
-					<a href="/identidad" class="rounded-lg px-3 py-2 text-slate-800 transition-colors duration-200 hover:text-red-600 hover:bg-slate-50 focus:outline-2 focus:outline-offset-2 focus:outline-red-500">Identidad</a>
-					<a href="/propuestas" class="rounded-lg px-3 py-2 text-slate-800 transition-colors duration-200 hover:text-red-600 hover:bg-slate-50 focus:outline-2 focus:outline-offset-2 focus:outline-red-500">Propuestas</a>
-					<a href="/diagnostico" class="rounded-lg px-3 py-2 text-slate-800 transition-colors duration-200 hover:text-red-600 hover:bg-slate-50 focus:outline-2 focus:outline-offset-2 focus:outline-red-500">Diagnóstico</a>
-					<a href="/participa" class="rounded-xl bg-red-600 px-4 py-2 font-bold text-white shadow-2xs transition-all duration-200 hover:bg-red-700 hover:scale-[1.02] focus:outline-2 focus:outline-offset-2 focus:outline-red-500">Participa</a>
+
+				<!-- Navegación centrada en escritorio (13px exactos, estilo globalnav de apple.com) -->
+				<nav class="hidden items-center justify-center gap-8 md:flex lg:gap-10" aria-label="Navegación principal">
+					{navLinks.map((link) => (
+						<a
+							href={link.href}
+							aria-current={isActive(link.href) ? 'page' : undefined}
+							class:list={[
+								'inline-flex items-center gap-1.5 text-[13px] leading-none transition-colors duration-200',
+								link.href === '/'
+									? 'font-semibold tracking-[-0.02em]'
+									: isActive(link.href)
+										? 'font-medium tracking-[-0.01em]'
+										: 'font-normal tracking-[-0.01em]',
+								isActive(link.href)
+									? 'text-[#A43025]'
+									: 'text-[#1D1D1F]/80 hover:text-[#A43025]',
+							]}
+						>
+							{link.href === '/' && (
+								<svg class="h-3.5 w-3.5 text-current" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+									<path d="M8 1.5L14.5 13.5H1.5L8 1.5Z" />
+								</svg>
+							)}
+							<span>{link.label}</span>
+						</a>
+					))}
 				</nav>
-			</div>
-			<!-- Menú móvil de navegación rápida -->
-			<div class="flex items-center justify-between gap-1 overflow-x-auto border-t border-gray-200 bg-white/95 px-4 py-2 text-xs font-bold text-slate-700 md:hidden">
-				<a href="/" class="whitespace-nowrap rounded px-2.5 py-1 transition hover:text-red-600">Inicio</a>
-				<a href="/identidad" class="whitespace-nowrap rounded px-2.5 py-1 transition hover:text-red-600">Identidad</a>
-				<a href="/propuestas" class="whitespace-nowrap rounded px-2.5 py-1 transition hover:text-red-600">Propuestas</a>
-				<a href="/diagnostico" class="whitespace-nowrap rounded px-2.5 py-1 transition hover:text-red-600">Diagnóstico</a>
-				<a href="/participa" class="whitespace-nowrap rounded bg-red-600 px-3 py-1 font-bold text-white shadow-2xs transition hover:bg-red-700">Participa</a>
+
+				<!-- Botón minimalista de menú móvil (2 líneas estilo Apple) -->
+				<button
+					id="mobile-menu-toggle"
+					type="button"
+					class="inline-flex h-9 w-9 items-center justify-center text-[#1D1D1F]/85 transition-opacity hover:opacity-100 md:hidden"
+					aria-label="Abrir menú de navegación"
+					aria-expanded="false"
+					aria-controls="mobile-nav-drawer"
+				>
+					<span class="relative flex h-3.5 w-4 flex-col justify-center gap-[5px]">
+						<span class="mobile-bar-top block h-[1.25px] w-full rounded-full bg-current transition-transform duration-300"></span>
+						<span class="mobile-bar-bottom block h-[1.25px] w-full rounded-full bg-current transition-transform duration-300"></span>
+					</span>
+				</button>
 			</div>
 		</header>
 
-		<!-- Contenedor semántico principal -->
-		<main class="flex-grow">
+		<!-- Panel móvil glassmorphism fuera del header con backdrop-filter para altura completa del viewport -->
+		<div
+			id="mobile-nav-drawer"
+			class="apple-mobile-drawer pointer-events-none fixed inset-x-0 top-[48px] bottom-0 z-40 flex flex-col px-8 pt-10 opacity-0 transition-opacity duration-300 md:hidden"
+			aria-hidden="true"
+		>
+			<nav class="flex flex-col gap-5" aria-label="Navegación móvil">
+				{navLinks.map((link) => (
+					<a
+						href={link.href}
+						aria-current={isActive(link.href) ? 'page' : undefined}
+						class:list={[
+							'text-[26px] font-semibold tracking-[-0.03em] transition-colors duration-200',
+							isActive(link.href) ? 'text-[#A43025]' : 'text-[#1D1D1F]/75 hover:text-[#A43025]',
+						]}
+					>
+						{link.label}
+					</a>
+				))}
+			</nav>
+		</div>
+
+		<!-- Contenedor semántico principal con compensación exacta de 48px para el navbar fijo -->
+		<main class="flex-grow pt-[48px]">
 			<slot />
 		</main>
 
-		<footer class="border-t-4 border-amber-600 bg-gradient-to-br from-[#240e08] via-stone-900 to-stone-950 text-stone-300">
-			<div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-				<div>
-					<div class="flex items-center gap-3">
-						<span class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 text-lg font-black text-stone-950 shadow-md shadow-orange-950/40">P</span>
-						<div>
-							<p class="text-lg font-black uppercase tracking-widest text-white">Distrito de Pontó</p>
-							<p class="text-xs font-bold uppercase tracking-wider text-amber-400">Pukapacha · Plataforma Comunitaria</p>
-						</div>
-					</div>
-					<p class="mt-4 max-w-md text-sm leading-6 text-stone-400">Plataforma comunitaria y de visión de desarrollo para el distrito de Pontó, Áncash. Construyendo futuro desde nuestras raíces de tierra colorada.</p>
-				</div>
-				<div class="flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:gap-6 lg:text-right">
-					<div class="flex flex-wrap gap-4 text-xs font-bold text-stone-300 sm:text-sm">
-						<a href="/" class="transition hover:text-amber-300">Inicio</a>
-						<a href="/identidad" class="transition hover:text-amber-300">Identidad</a>
-						<a href="/propuestas" class="transition hover:text-amber-300">Propuestas</a>
-						<a href="/diagnostico" class="transition hover:text-amber-300">Diagnóstico</a>
-						<a href="/participa" class="transition hover:text-amber-300">Participa</a>
-					</div>
-					<div class="border-t border-white/10 pt-3 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
-						<p class="font-bold text-amber-300">Pontó · Huari, Áncash</p>
-						<p class="text-xs text-stone-400">Visión y Desarrollo Comunitario</p>
-					</div>
+		<!-- Footer minimalista estilo apple.com -->
+		<footer class="bg-[#F5F5F7] text-[#6E6E73]">
+			<div class="mx-auto max-w-[1024px] px-5 py-10 sm:px-6">
+				<p class="text-[12px] leading-[1.6] text-[#86868B]">
+					Distrito de Pontó (Pukapacha · Tierra Colorada), provincia de Huari, región Áncash. Plataforma comunitaria independiente dedicada a difundir la identidad territorial, el diagnóstico local y propuestas sostenibles para nuestra capital, 2 centros poblados y 14 anexos.
+				</p>
+
+				<div class="my-6 h-px w-full bg-black/[0.08]"></div>
+
+				<div class="flex flex-col gap-4 text-[12px] sm:flex-row sm:items-center sm:justify-between">
+					<p class="text-[#86868B]">
+						Copyright © {new Date().getFullYear()} Plataforma Comunitaria de Pontó. Todos los derechos reservados.
+					</p>
+
+					<nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Enlaces del pie de página">
+						{navLinks.map((link) => (
+							<a
+								href={link.href}
+								class="text-[#6E6E73] transition-colors duration-200 hover:text-[#A43025]"
+							>
+								{link.label}
+							</a>
+						))}
+					</nav>
 				</div>
 			</div>
-			<div class="border-t border-white/10 px-5 py-5 text-center text-xs text-stone-400 sm:px-8">© {new Date().getFullYear()} Plataforma Comunitaria de Pontó (Pukapacha). Impulsando la visión y desarrollo integral del distrito.</div>
 		</footer>
+
+		<script>
+			function initAppleNavbar() {
+				const nav = document.getElementById('apple-global-nav');
+				const toggle = document.getElementById('mobile-menu-toggle');
+				const drawer = document.getElementById('mobile-nav-drawer');
+
+				const onScroll = () => {
+					if (!nav) return;
+					nav.classList.toggle('is-scrolled', window.scrollY > 12);
+				};
+
+				window.addEventListener('scroll', onScroll, { passive: true });
+				onScroll();
+
+				if (toggle && drawer) {
+					const topBar = toggle.querySelector('.mobile-bar-top') as HTMLElement | null;
+					const bottomBar = toggle.querySelector('.mobile-bar-bottom') as HTMLElement | null;
+
+					const setOpen = (open: boolean) => {
+						toggle.setAttribute('aria-expanded', String(open));
+						drawer.setAttribute('aria-hidden', String(!open));
+						drawer.classList.toggle('opacity-100', open);
+						drawer.classList.toggle('pointer-events-auto', open);
+						drawer.classList.toggle('opacity-0', !open);
+						drawer.classList.toggle('pointer-events-none', !open);
+						document.body.style.overflow = open ? 'hidden' : '';
+
+						if (topBar && bottomBar) {
+							topBar.style.transform = open ? 'translateY(3.125px) rotate(45deg)' : '';
+							bottomBar.style.transform = open ? 'translateY(-3.125px) rotate(-45deg)' : '';
+						}
+					};
+
+					let isOpen = false;
+					const handleToggle = () => {
+						isOpen = !isOpen;
+						setOpen(isOpen);
+					};
+
+					toggle.addEventListener('click', handleToggle);
+
+					drawer.querySelectorAll('a').forEach((anchor) => {
+						anchor.addEventListener('click', () => {
+							isOpen = false;
+							setOpen(false);
+						});
+					});
+
+					const handleKeyDown = (e: KeyboardEvent) => {
+						if (e.key === 'Escape' && isOpen) {
+							isOpen = false;
+							setOpen(false);
+						}
+					};
+					window.addEventListener('keydown', handleKeyDown);
+
+					document.addEventListener(
+						'astro:before-swap',
+						() => {
+							window.removeEventListener('scroll', onScroll);
+							window.removeEventListener('keydown', handleKeyDown);
+							document.body.style.overflow = '';
+						},
+						{ once: true }
+					);
+				} else {
+					document.addEventListener(
+						'astro:before-swap',
+						() => {
+							window.removeEventListener('scroll', onScroll);
+						},
+						{ once: true }
+					);
+				}
+			}
+
+			function initFadeUpObserver() {
+				const elements = document.querySelectorAll<HTMLElement>('[data-fade-up]');
+				if (!elements.length) return;
+
+				const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+					elements.forEach((el) => el.classList.add('is-visible'));
+					return;
+				}
+
+				const observer = new IntersectionObserver(
+					(entries, obs) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('is-visible');
+								obs.unobserve(entry.target);
+							}
+						});
+					},
+					{
+						threshold: 0.12,
+						rootMargin: '0px 0px -40px 0px',
+					}
+				);
+
+				elements.forEach((el) => observer.observe(el));
+
+				document.addEventListener(
+					'astro:before-swap',
+					() => {
+						observer.disconnect();
+					},
+					{ once: true }
+				);
+			}
+
+			document.addEventListener('astro:page-load', initAppleNavbar);
+			document.addEventListener('astro:page-load', initFadeUpObserver);
+		</script>
 	</body>
 </html>

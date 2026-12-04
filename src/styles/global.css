@@ -1,18 +1,238 @@
 @import "tailwindcss";
 
-@keyframes gradient-flow {
-  0% {
-    background-position: 0% 50%;
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+  --color-apple-bg: #ffffff;
+  --color-apple-surface: #f5f5f7;
+  --color-apple-ink: #1d1d1f;
+  --color-apple-muted: #86868b;
+  --color-apple-subtle: #6e6e73;
+  --color-apple-dark: #000000;
+  --color-ponto-accent: #a43025;
+  --color-ponto-accent-hover: #84231a;
+  --color-ponto-tint: #f9ecea;
+}
+
+:root {
+  --ponto-accent: #a43025;
+  --ponto-accent-hover: #84231a;
+  --ponto-tint: #f9ecea;
+}
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+    color: #1d1d1f;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1;
+    scroll-behavior: smooth;
   }
-  50% {
-    background-position: 100% 50%;
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+    color: #1d1d1f;
+    background-color: #ffffff;
+    overflow-x: hidden;
   }
-  100% {
-    background-position: 0% 50%;
+
+  /* Titulares grandes estilo apple.com con tracking ajustado (-0.03em) */
+  h1,
+  h2 {
+    letter-spacing: -0.03em;
+    font-weight: 600;
   }
 }
 
-.animate-gradient {
-  background-size: 200% auto;
-  animation: gradient-flow 6s ease-in-out infinite;
+/* Navbar fijo de 48px con efecto glassmorphism exacto de apple.com y cero bordes duros */
+.apple-navbar {
+  height: 48px;
+  background-color: rgba(251, 251, 253, 0.78);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border: none;
+  box-shadow: none;
+  transition: background-color 0.3s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.apple-navbar.is-scrolled {
+  background-color: rgba(251, 251, 253, 0.88);
+}
+
+.apple-mobile-drawer {
+  background-color: rgba(251, 251, 253, 0.94);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+
+/* Botón tipo pill estilo apple.com con acento Rojo Tierra Colorada (#A43025) */
+.apple-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background-color: var(--ponto-accent);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  padding: 13px 26px;
+  transition: background-color 0.22s cubic-bezier(0.28, 0.11, 0.32, 1),
+    transform 0.22s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.apple-pill:hover {
+  background-color: var(--ponto-accent-hover);
+}
+
+.apple-pill:active {
+  transform: scale(0.985);
+}
+
+/* Contenedor panorámico del Hero con bordes redondeados 28px y escala suave al scroll */
+.hero-panoramic-shell {
+  border-radius: 28px;
+  overflow: hidden;
+  will-change: transform;
+  transform: scale(0.975);
+  transform-origin: center top;
+}
+
+.hero-panoramic-image {
+  will-change: transform;
+  transform: scale(1.0);
+  transform-origin: center center;
+}
+
+/* Animación de entrada cinematográfica sutil */
+@keyframes apple-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apple-reveal {
+  animation: apple-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.apple-reveal-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.apple-reveal-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.apple-reveal-delay-3 {
+  animation-delay: 0.24s;
+}
+
+/* Apple Bento Grid cards: border-radius 28px, cero sombras pesadas y hover suave */
+.apple-bento-card {
+  border-radius: 28px;
+  background-color: #ffffff;
+  border: none;
+  box-shadow: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apple-bento-card:hover {
+  transform: scale(1.012);
+}
+
+.apple-bento-plus {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.22s ease;
+}
+
+.apple-bento-card:hover .apple-bento-plus {
+  transform: scale(1.06);
+  background-color: var(--ponto-accent);
+}
+
+/* Modal centrado con backdrop difuminado y entrada tipo spring estilo Apple */
+@keyframes apple-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes apple-modal-spring {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(22px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.014) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.apple-modal-overlay {
+  background-color: rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+}
+
+.apple-modal-overlay.is-open {
+  animation: apple-backdrop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.apple-modal-overlay.is-open .apple-modal-panel {
+  animation: apple-modal-spring 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Animaciones fade-up al hacer scroll con IntersectionObserver y curva cubic-bezier(0.16, 1, 0.3, 1) */
+[data-fade-up] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--fade-delay, 0ms),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--fade-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-fade-up].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-reveal,
+  .apple-reveal-delay-1,
+  .apple-reveal-delay-2,
+  .apple-reveal-delay-3,
+  .apple-modal-overlay.is-open,
+  .apple-modal-overlay.is-open .apple-modal-panel {
+    animation: none;
+  }
+
+  .hero-panoramic-shell,
+  .hero-panoramic-image,
+  .apple-bento-card:hover,
+  .apple-bento-card:hover .apple-bento-plus {
+    transform: none !important;
+  }
+
+  [data-fade-up] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

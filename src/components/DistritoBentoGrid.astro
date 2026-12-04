@@ -1,0 +1,652 @@
+---
+const centrosPoblados = [
+  {
+    nombre: 'San Miguel',
+    zona: 'Cuenca Media',
+    descripcion:
+      'Pilar histórico de organización comunal, dinamismo vecinal y festividad tradicional en la cuenca distrital.',
+    enfoque: 'Organización comunal y vida cívica',
+  },
+  {
+    nombre: 'Conin',
+    zona: 'Corredor Productivo',
+    descripcion:
+      'Eje estratégico de integración social, producción agropecuaria y articulación entre comunidades campesinas.',
+    enfoque: 'Articulación territorial y agropecuaria',
+  },
+];
+
+const anexos = [
+  { nombre: 'Rambrán', detalle: 'Comunidad agrícola', categoria: 'agricultura' },
+  { nombre: 'Cuchos', detalle: 'Zona de sembríos', categoria: 'agricultura' },
+  { nombre: 'Recrish', detalle: 'Caserío tradicional', categoria: 'historia' },
+  { nombre: 'Tinco', detalle: 'Confluencia de quebradas', categoria: 'altura' },
+  { nombre: 'San Juan', detalle: 'Comunidad andina', categoria: 'historia' },
+  { nombre: 'Gagawain', detalle: 'Cumbres y laderas', categoria: 'altura' },
+  { nombre: 'Palca', detalle: 'Valle interandino', categoria: 'valles' },
+  { nombre: 'Pontó Viejo', detalle: 'Cuna histórica del aluvión', categoria: 'historia' },
+  { nombre: 'Culluchaca', detalle: 'Paso y quebrada', categoria: 'altura' },
+  { nombre: 'Yunguilla', detalle: 'Valle frutícola', categoria: 'valles' },
+  { nombre: 'San Jorge', detalle: 'Sector campesino', categoria: 'agricultura' },
+  { nombre: 'Poyomonte', detalle: 'Colinas fértiles', categoria: 'agricultura' },
+  { nombre: 'San Antonio', detalle: 'Asamblea comunal', categoria: 'historia' },
+  { nombre: 'Parashapampa', detalle: 'Altas mesetas', categoria: 'altura' },
+];
+
+const limitesCardinales = [
+  { rumbo: 'Norte', distrito: 'Aczo', provincia: 'Antonio Raymondi' },
+  { rumbo: 'Sur', distrito: 'Chana', provincia: 'Huari' },
+  { rumbo: 'Este', distrito: 'Huacachi', provincia: 'Huari' },
+  { rumbo: 'Oeste', distrito: 'Cajay, Rahuapampa y Huachis', provincia: 'Huari' },
+];
+
+const categoriasFiltro = [
+  { id: 'todos', label: 'Todos (14)' },
+  { id: 'agricultura', label: 'Agricultura' },
+  { id: 'valles', label: 'Valles' },
+  { id: 'altura', label: 'Altura y quebradas' },
+  { id: 'historia', label: 'Tradición e historia' },
+];
+---
+
+<section
+  id="bento-distrito"
+  class="bg-[#F5F5F7] py-24 sm:py-32"
+  aria-labelledby="bento-distrito-titulo"
+>
+  <div class="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
+    <!-- Encabezado minimalista -->
+    <div data-fade-up class="mx-auto max-w-[700px] text-center">
+      <h2
+        id="bento-distrito-titulo"
+        class="text-[34px] font-semibold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F] sm:text-[48px] lg:text-[56px]"
+      >
+        Conoce Pontó a fondo.
+      </h2>
+      <p class="mt-4 text-[17px] leading-[1.47] tracking-[-0.015em] text-[#86868B] sm:text-[19px]">
+        Toca el botón + en cada tarjeta para descubrir su historia, territorio y comunidades.
+      </p>
+    </div>
+
+    <!-- Apple Bento Grid -->
+    <div class="mt-14 grid grid-cols-1 gap-5 md:grid-cols-12 lg:mt-16 lg:gap-6">
+      <!-- Tarjeta 1: Creación por Ley N° 9825 -->
+      <article
+        data-bento-card="ley"
+        class="apple-bento-card group relative flex min-h-[320px] cursor-pointer flex-col justify-between p-8 sm:min-h-[360px] sm:p-10 md:col-span-5"
+      >
+        <h3 class="text-[17px] font-semibold tracking-[-0.02em] text-[#86868B]">
+          Creación Política
+        </h3>
+
+        <div class="my-auto py-8 pr-10">
+          <p class="text-[44px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1D1D1F] sm:text-[54px] lg:text-[60px]">
+            Ley N° 9825
+          </p>
+          <p class="mt-3 text-[17px] font-medium tracking-[-0.015em] text-[#86868B]">
+            30 de septiembre de 1943
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-open-modal="ley"
+          aria-haspopup="dialog"
+          aria-label="Abrir detalles de creación política por Ley N° 9825"
+          class="apple-bento-plus absolute bottom-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#1D1D1F] text-white focus:outline-2 focus:outline-offset-2 focus:outline-[#A43025]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M8 3.25v9.5M3.25 8h9.5" />
+          </svg>
+        </button>
+      </article>
+
+      <!-- Tarjeta 2: Capital Pontó (con foto limpia) -->
+      <article
+        data-bento-card="capital"
+        class="apple-bento-card group relative flex min-h-[320px] cursor-pointer flex-col justify-between overflow-hidden p-8 sm:min-h-[360px] sm:p-10 md:col-span-7"
+      >
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="text-[24px] font-semibold tracking-[-0.03em] text-[#1D1D1F] sm:text-[28px]">
+            Capital Pontó
+          </h3>
+          <span class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-[#86868B]">
+            3,140 m s. n. m.
+          </span>
+        </div>
+
+        <div class="mt-6 overflow-hidden rounded-[20px] bg-[#F5F5F7]">
+          <img
+            src="/images/ponto-portada-2026.jpg"
+            alt="Vista limpia de la capital distrital de Pontó sobre la meseta andina"
+            class="h-[200px] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:h-[235px]"
+            loading="lazy"
+          />
+        </div>
+
+        <button
+          type="button"
+          data-open-modal="capital"
+          aria-haspopup="dialog"
+          aria-label="Abrir detalles de la Capital Pontó"
+          class="apple-bento-plus absolute bottom-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#1D1D1F] text-white focus:outline-2 focus:outline-offset-2 focus:outline-[#A43025]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M8 3.25v9.5M3.25 8h9.5" />
+          </svg>
+        </button>
+      </article>
+
+      <!-- Tarjeta 3: 2 Centros Poblados -->
+      <article
+        data-bento-card="centros"
+        class="apple-bento-card group relative flex min-h-[300px] cursor-pointer flex-col justify-between p-8 sm:min-h-[340px] sm:p-10 md:col-span-6"
+      >
+        <h3 class="text-[17px] font-semibold tracking-[-0.02em] text-[#86868B]">
+          Centros Poblados
+        </h3>
+
+        <div class="my-auto py-6 pr-12">
+          <p class="text-[76px] font-semibold leading-none tracking-[-0.04em] text-[#1D1D1F] sm:text-[92px]">
+            2
+          </p>
+          <p class="mt-3 text-[21px] font-semibold tracking-[-0.025em] text-[#1D1D1F] sm:text-[24px]">
+            San Miguel y Conin
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-open-modal="centros"
+          aria-haspopup="dialog"
+          aria-label="Abrir detalles de los 2 Centros Poblados"
+          class="apple-bento-plus absolute bottom-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#1D1D1F] text-white focus:outline-2 focus:outline-offset-2 focus:outline-[#A43025]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M8 3.25v9.5M3.25 8h9.5" />
+          </svg>
+        </button>
+      </article>
+
+      <!-- Tarjeta 4: 14 Anexos -->
+      <article
+        data-bento-card="anexos"
+        class="apple-bento-card group relative flex min-h-[300px] cursor-pointer flex-col justify-between p-8 sm:min-h-[340px] sm:p-10 md:col-span-6"
+      >
+        <h3 class="text-[17px] font-semibold tracking-[-0.02em] text-[#86868B]">
+          Anexos Comunales
+        </h3>
+
+        <div class="my-auto py-6 pr-12">
+          <p class="text-[76px] font-semibold leading-none tracking-[-0.04em] text-[#1D1D1F] sm:text-[92px]">
+            14
+          </p>
+          <p class="mt-3 text-[21px] font-semibold tracking-[-0.025em] text-[#1D1D1F] sm:text-[24px]">
+            Comunidades de Pontó
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-open-modal="anexos"
+          aria-haspopup="dialog"
+          aria-label="Abrir lista filtrable de los 14 Anexos de Pontó"
+          class="apple-bento-plus absolute bottom-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#1D1D1F] text-white focus:outline-2 focus:outline-offset-2 focus:outline-[#A43025]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M8 3.25v9.5M3.25 8h9.5" />
+          </svg>
+        </button>
+      </article>
+    </div>
+  </div>
+
+  <!-- Modal centrado con fondo difuminado (backdrop-blur) y entrada tipo spring -->
+  <div
+    id="bento-modal-overlay"
+    class="apple-modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="bento-modal-title-active"
+  >
+    <div
+      id="bento-modal-panel"
+      class="apple-modal-panel relative flex max-h-[86vh] w-full max-w-[740px] flex-col overflow-hidden rounded-[28px] bg-white text-[#1D1D1F]"
+    >
+      <!-- Botón circular de cierre estilo Apple -->
+      <button
+        id="bento-modal-close"
+        type="button"
+        aria-label="Cerrar ventana"
+        class="absolute right-5 top-5 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#E8E8ED] text-[#1D1D1F] transition-colors duration-200 hover:bg-[#D2D2D7] focus:outline-2 focus:outline-offset-2 focus:outline-[#A43025] sm:right-6 sm:top-6"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+      </button>
+
+      <!-- Cuerpo desplazable del modal -->
+      <div id="bento-modal-scroll" class="overflow-y-auto px-6 pb-8 pt-10 sm:px-10 sm:pb-10 sm:pt-12">
+        <!-- CONTENIDO 1: LEY N° 9825 -->
+        <div data-modal-content="ley" class="hidden space-y-6">
+          <div>
+            <h3 class="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[40px]">
+              Ley N° 9825
+            </h3>
+            <p class="mt-3 text-[16px] leading-[1.6] text-[#6E6E73]">
+              El distrito de Pontó fue creado oficialmente el <strong class="font-semibold text-[#1D1D1F]">30 de septiembre de 1943</strong>, mediante la Ley N° 9825 promulgada durante el primer gobierno del presidente <strong class="font-semibold text-[#1D1D1F]">Manuel Prado Ugarteche</strong>.
+            </p>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="rounded-[20px] bg-[#F5F5F7] p-4">
+              <p class="text-[12px] font-medium text-[#86868B]">Extensión</p>
+              <p class="mt-1 text-[22px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">118.29 km²</p>
+              <p class="mt-0.5 text-[12px] text-[#6E6E73]">4.27 % de Huari</p>
+            </div>
+            <div class="rounded-[20px] bg-[#F5F5F7] p-4">
+              <p class="text-[12px] font-medium text-[#86868B]">Cuenca</p>
+              <p class="mt-1 text-[22px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">Río Puchca</p>
+              <p class="mt-0.5 text-[12px] text-[#6E6E73]">Margen derecha</p>
+            </div>
+            <div class="rounded-[20px] bg-[#F5F5F7] p-4">
+              <p class="text-[12px] font-medium text-[#86868B]">Coordenadas UTM</p>
+              <p class="mt-1 text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Zona 18 L</p>
+              <p class="mt-0.5 text-[12px] text-[#6E6E73]">E 0279932 · N 8968475</p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-[20px] bg-[#F5F5F7] p-5">
+              <h4 class="text-[19px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Puntuu · Planta en floración</h4>
+              <p class="mt-2 text-[14px] leading-[1.58] text-[#6E6E73]">
+                En quechua alude al instante en que la planta abre sus botones para florecer, reflejando la fertilidad agrícola de sus quebradas y laderas.
+              </p>
+            </div>
+            <div class="rounded-[20px] bg-[#F5F5F7] p-5">
+              <h4 class="text-[19px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Punta · Memoria del aluvión</h4>
+              <p class="mt-2 text-[14px] leading-[1.58] text-[#6E6E73]">
+                Evoca el cerro en punta junto a Pontó Viejo que permaneció firme tras el aluvión, símbolo de resiliencia y refundación comunal.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[13px] font-semibold text-[#1D1D1F]">Límites cardinales</p>
+            <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+              {limitesCardinales.map((lim) => (
+                <div class="flex items-center justify-between rounded-2xl bg-[#F5F5F7] px-4 py-3 text-[13px]">
+                  <span class="font-semibold text-[#1D1D1F]">{lim.rumbo}</span>
+                  <span class="text-right text-[#6E6E73]">
+                    {lim.distrito} <span class="text-[#86868B]">({lim.provincia})</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENIDO 2: CAPITAL PONTÓ -->
+        <div data-modal-content="capital" class="hidden space-y-6">
+          <div>
+            <h3 class="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[40px]">
+              Capital Pontó
+            </h3>
+            <p class="mt-3 text-[16px] leading-[1.6] text-[#6E6E73]">
+              Asentada a <strong class="font-semibold text-[#1D1D1F]">3,140 m s. n. m.</strong> sobre una meseta segura y fértil, la ciudad de Pontó nació tras la histórica reubicación desde Pontó Viejo luego del aluvión. Hoy concentra la vida cívica, institucional y cultural del distrito.
+            </p>
+          </div>
+
+          <div class="overflow-hidden rounded-[22px] bg-[#F5F5F7]">
+            <img
+              src="/images/ponto-portada-2026.jpg"
+              alt="Panorámica de la Capital Pontó en la provincia de Huari, Áncash"
+              class="aspect-[16/9] w-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="rounded-[20px] bg-[#F5F5F7] p-4">
+              <p class="text-[12px] font-medium text-[#86868B]">Altitud oficial</p>
+              <p class="mt-1 text-[20px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">3,140 m</p>
+              <p class="mt-0.5 text-[12px] text-[#6E6E73]">Sobre el nivel del mar</p>
+            </div>
+            <div class="rounded-[20px] bg-[#F5F5F7] p-4">
+              <p class="text-[12px] font-medium text-[#86868B]">Rol político</p>
+              <p class="mt-1 text-[17px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Sede Municipal</p>
+              <p class="mt-0.5 text-[12px] text-[#6E6E73]">Centro cívico y parroquial</p>
+            </div>
+            <div class="rounded-[20px] bg-[#F5F5F7] p-4">
+              <p class="text-[12px] font-medium text-[#86868B]">Identidad</p>
+              <p class="mt-1 text-[17px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Pukapacha</p>
+              <p class="mt-0.5 text-[12px] text-[#6E6E73]">Tierra Colorada · Huari</p>
+            </div>
+          </div>
+
+          <p class="rounded-[20px] bg-[#F5F5F7] p-5 text-[14px] leading-[1.6] text-[#6E6E73]">
+            Su ubicación privilegiada en el Callejón de Conchucos le otorga un microclima templado que integra servicios públicos, comercio vecinal y el <strong class="font-semibold text-[#1D1D1F]">Festival de Arte con Identidad</strong>, que convierte los muros de adobe en memoria viva de la comunidad.
+          </p>
+        </div>
+
+        <!-- CONTENIDO 3: 2 CENTROS POBLADOS -->
+        <div data-modal-content="centros" class="hidden space-y-6">
+          <div>
+            <h3 class="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[40px]">
+              2 Centros Poblados
+            </h3>
+            <p class="mt-3 text-[16px] leading-[1.6] text-[#6E6E73]">
+              Junto a la capital distrital, <strong class="font-semibold text-[#1D1D1F]">San Miguel</strong> y <strong class="font-semibold text-[#1D1D1F]">Conin</strong> actúan como cabeceras comunales clave para la articulación vecinal, productiva y social de todo el distrito.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            {centrosPoblados.map((cp) => (
+              <div class="flex flex-col justify-between rounded-[22px] bg-[#F5F5F7] p-6">
+                <div>
+                  <h4 class="text-[26px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+                    {cp.nombre}
+                  </h4>
+                  <p class="mt-2.5 text-[14px] leading-[1.6] text-[#6E6E73]">
+                    {cp.descripcion}
+                  </p>
+                </div>
+                <p class="mt-6 text-[12px] font-medium text-[#86868B]">
+                  {cp.zona} · {cp.enfoque}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div class="flex items-center justify-between rounded-[20px] bg-[#F5F5F7] px-5 py-4 text-[14px]">
+            <span class="text-[#6E6E73]">¿Quieres revisar el diagnóstico de conectividad vial de ambos centros poblados?</span>
+            <a
+              href="/diagnostico"
+              class="ml-4 shrink-0 font-medium text-[#A43025] transition-colors hover:text-[#84231A] hover:underline"
+            >
+              Ver diagnóstico ›
+            </a>
+          </div>
+        </div>
+
+        <!-- CONTENIDO 4: 14 ANEXOS (LISTA FILTRABLE INTERACTIVA) -->
+        <div data-modal-content="anexos" class="hidden space-y-5">
+          <div>
+            <h3 class="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[40px]">
+              Los 14 Anexos de Pontó
+            </h3>
+            <p class="mt-2 text-[15px] leading-[1.55] text-[#6E6E73]">
+              Filtra por nombre, sector o vocación territorial para explorar cada anexo del distrito.
+            </p>
+          </div>
+
+          <!-- Buscador estilo Apple + filtros por categoría -->
+          <div class="space-y-3">
+            <div class="relative">
+              <svg
+                class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#86868B]"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="9" cy="9" r="6" />
+                <path stroke-linecap="round" d="m14 14 3.5 3.5" />
+              </svg>
+              <input
+                id="anexos-search-input"
+                type="search"
+                autocomplete="off"
+                placeholder="Buscar anexo (ej. Yunguilla, Pontó Viejo, Cuchos...)"
+                class="w-full rounded-full bg-[#F5F5F7] py-3 pl-11 pr-4 text-[14px] text-[#1D1D1F] placeholder-[#86868B] transition-all focus:bg-[#F9ECEA]/60 focus:outline-none focus:ring-2 focus:ring-[#A43025]"
+                aria-label="Buscar entre los 14 anexos de Pontó"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar anexos por categoría">
+              {categoriasFiltro.map((cat, idx) => (
+                <button
+                  type="button"
+                  data-anexo-filter={cat.id}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-200',
+                    idx === 0
+                      ? 'bg-[#A43025] text-white'
+                      : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#F9ECEA] hover:text-[#A43025]',
+                  ]}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            <p id="anexos-count" class="text-[12px] font-medium text-[#86868B]">
+              Mostrando 14 de 14 anexos
+            </p>
+          </div>
+
+          <!-- Grilla filtrable de los 14 anexos -->
+          <ul id="anexos-list" class="grid gap-2.5 sm:grid-cols-2">
+            {anexos.map((anexo, index) => (
+              <li
+                data-anexo-item
+                data-nombre={anexo.nombre}
+                data-detalle={anexo.detalle}
+                data-categoria={anexo.categoria}
+                class="flex items-center justify-between gap-3 rounded-[18px] bg-[#F5F5F7] px-4 py-3.5 transition-colors duration-200 hover:bg-[#EFEFF4]"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-[#1D1D1F]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="truncate text-[15px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
+                      {anexo.nombre}
+                    </p>
+                    <p class="truncate text-[12px] text-[#6E6E73]">
+                      {anexo.detalle}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <!-- Estado vacío al filtrar -->
+          <div id="anexos-empty" class="hidden rounded-[20px] bg-[#F5F5F7] px-6 py-8 text-center">
+            <p class="text-[15px] font-medium text-[#1D1D1F]">No se encontraron anexos con ese filtro.</p>
+            <button
+              id="anexos-reset-btn"
+              type="button"
+              class="mt-3 text-[13px] font-medium text-[#A43025] transition-colors hover:text-[#84231A] hover:underline"
+            >
+              Mostrar los 14 anexos
+            </button>
+          </div>
+
+          <!-- Nota histórica sobre Pontó Viejo -->
+          <p class="rounded-[18px] bg-[#F5F5F7] px-5 py-4 text-[13px] leading-[1.58] text-[#6E6E73]">
+            <strong class="font-semibold text-[#1D1D1F]">Nota histórica:</strong> Pontó Viejo fue el asentamiento original antes del aluvión y hoy perdura como anexo histórico, diferenciado de la actual capital Pontó.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initDistritoBentoGrid() {
+    const section = document.getElementById('bento-distrito');
+    const overlay = document.getElementById('bento-modal-overlay');
+    const panel = document.getElementById('bento-modal-panel');
+    const scrollBox = document.getElementById('bento-modal-scroll');
+    const closeBtn = document.getElementById('bento-modal-close');
+
+    if (!section || !overlay || !panel || !closeBtn) return;
+
+    const modalContents = overlay.querySelectorAll<HTMLElement>('[data-modal-content]');
+    const cards = section.querySelectorAll<HTMLElement>('[data-bento-card]');
+    let lastTrigger: HTMLElement | null = null;
+
+    // Filtro interactivo de los 14 anexos
+    const searchInput = document.getElementById('anexos-search-input') as HTMLInputElement | null;
+    const filterButtons = overlay.querySelectorAll<HTMLButtonElement>('[data-anexo-filter]');
+    const anexoItems = overlay.querySelectorAll<HTMLElement>('[data-anexo-item]');
+    const countLabel = document.getElementById('anexos-count');
+    const emptyBox = document.getElementById('anexos-empty');
+    const resetBtn = document.getElementById('anexos-reset-btn');
+
+    let activeCategory = 'todos';
+
+    const normalizeText = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const applyAnexosFilter = () => {
+      const query = normalizeText((searchInput?.value || '').trim());
+      let visibleCount = 0;
+
+      anexoItems.forEach((item) => {
+        const nombre = normalizeText(item.dataset.nombre || '');
+        const detalle = normalizeText(item.dataset.detalle || '');
+        const categoria = item.dataset.categoria || '';
+
+        const matchesCategory = activeCategory === 'todos' || categoria === activeCategory;
+        const matchesQuery = !query || nombre.includes(query) || detalle.includes(query);
+        const visible = matchesCategory && matchesQuery;
+
+        item.classList.toggle('hidden', !visible);
+        if (visible) visibleCount += 1;
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Mostrando ${visibleCount} de ${anexoItems.length} anexos`;
+      }
+      if (emptyBox) {
+        emptyBox.classList.toggle('hidden', visibleCount > 0);
+      }
+    };
+
+    const setCategory = (category: string) => {
+      activeCategory = category;
+      filterButtons.forEach((btn) => {
+        const isSelected = btn.dataset.anexoFilter === category;
+        btn.setAttribute('aria-pressed', String(isSelected));
+        btn.classList.toggle('bg-[#A43025]', isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('bg-[#F5F5F7]', !isSelected);
+        btn.classList.toggle('text-[#1D1D1F]', !isSelected);
+        btn.classList.toggle('hover:bg-[#F9ECEA]', !isSelected);
+        btn.classList.toggle('hover:text-[#A43025]', !isSelected);
+      });
+      applyAnexosFilter();
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setCategory(btn.dataset.anexoFilter || 'todos');
+      });
+    });
+
+    searchInput?.addEventListener('input', applyAnexosFilter);
+
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      setCategory('todos');
+      searchInput?.focus();
+    });
+
+    const openModal = (key: string, trigger?: HTMLElement | null) => {
+      lastTrigger = trigger || null;
+
+      modalContents.forEach((content) => {
+        const match = content.dataset.modalContent === key;
+        content.classList.toggle('hidden', !match);
+        const heading = content.querySelector('h3');
+        if (heading) {
+          if (match) {
+            heading.id = 'bento-modal-title-active';
+          } else if (heading.id === 'bento-modal-title-active') {
+            heading.removeAttribute('id');
+          }
+        }
+      });
+
+      if (key === 'anexos') {
+        if (searchInput) searchInput.value = '';
+        setCategory('todos');
+      }
+
+      overlay.classList.remove('hidden', 'is-open');
+      overlay.classList.add('flex');
+      overlay.setAttribute('aria-hidden', 'false');
+
+      // Forzar reflow para disparar la animación spring en cada apertura
+      void overlay.offsetWidth;
+      overlay.classList.add('is-open');
+
+      if (scrollBox) scrollBox.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+
+      if (key === 'anexos' && searchInput) {
+        window.setTimeout(() => searchInput.focus({ preventScroll: true }), 120);
+      } else {
+        closeBtn.focus({ preventScroll: true });
+      }
+    };
+
+    const closeModal = () => {
+      if (overlay.classList.contains('hidden')) return;
+      overlay.classList.remove('is-open', 'flex');
+      overlay.classList.add('hidden');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      lastTrigger?.focus({ preventScroll: true });
+    };
+
+    cards.forEach((card) => {
+      const key = card.dataset.bentoCard;
+      const btn = card.querySelector<HTMLButtonElement>('[data-open-modal]');
+      if (!key) return;
+
+      card.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement;
+        // Evitar doble disparo si el clic vino de un enlace interno futuro
+        if (target.closest('a')) return;
+        openModal(key, btn || card);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) {
+        closeModal();
+      }
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !overlay.classList.contains('hidden')) {
+        closeModal();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        window.removeEventListener('keydown', handleKeyDown);
+        document.body.style.overflow = '';
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initDistritoBentoGrid);
+</script>

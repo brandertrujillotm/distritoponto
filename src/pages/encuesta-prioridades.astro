@@ -1,0 +1,869 @@
+---
+import '../styles/global.css';
+import { ClientRouter as ViewTransitions } from 'astro:transitions';
+
+const pageTitle = 'Diagnóstico Ciudadano: Prioridades de Pontó';
+const pageDescription =
+  'Participa en menos de 2 minutos y elige las necesidades más urgentes de tu pueblo.';
+const pageUrl = 'https://distritoponto.me/encuesta-prioridades';
+const ogImage = 'https://distritoponto.me/images/ponto-portada-2026.jpg';
+
+const anexos = [
+  'Cuchos',
+  'Culluchaca',
+  'Gagawain',
+  'Palca',
+  'Parashapampa',
+  'Pontó Viejo',
+  'Poyomonte',
+  'Rambrán',
+  'Recrish',
+  'San Antonio',
+  'San Jorge',
+  'San Juan',
+  'Tinco',
+  'Yunguilla',
+];
+
+const opcionesResidencia = [
+  'Vivo en el distrito de Pontó',
+  'Vivo en Lima',
+  'Vivo en Huaraz u otra zona de Áncash',
+  'Otra región o extranjero',
+];
+
+const opcionesPrioridades = [
+  'Agua potable y saneamiento',
+  'Canales de riego y apoyo agrícola',
+  'Caminos, carreteras y trochas carrozables',
+  'Salud y atención en postas médicas',
+  'Educación e infraestructura escolar',
+  'Señal celular e internet',
+];
+
+const shareMessage = encodeURIComponent(
+  'Ya participé en el Diagnóstico Ciudadano de Pontó. Toma menos de 2 minutos y es 100% anónimo. Elige las prioridades de tu pueblo aquí: https://distritoponto.me/encuesta-prioridades'
+);
+const whatsappShareUrl = `https://wa.me/?text=${shareMessage}`;
+const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
+---
+
+<!doctype html>
+<html lang="es-PE" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=3" />
+    <link rel="apple-touch-icon" href="/favicon.png?v=3" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Respaldo tipográfico web para sistemas no-Apple -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- SEO -->
+    <title>{pageTitle}</title>
+    <meta name="title" content={pageTitle} />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={pageUrl} />
+
+    <!-- Open Graph / Facebook y WhatsApp -->
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Vista panorámica del distrito de Pontó, Huari, Áncash" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Distrito de Pontó" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={pageUrl} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <ViewTransitions />
+  </head>
+
+  <body class="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] antialiased selection:bg-[#A43025] selection:text-white">
+    <!-- Cabecera mínima sin distracciones -->
+    <header class="apple-navbar fixed inset-x-0 top-0 z-40">
+      <div class="mx-auto flex h-full max-w-[760px] items-center justify-between px-5 sm:px-6">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-[#A43025] transition-colors duration-200 hover:text-[#84231A]"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Volver a Pontó</span>
+        </a>
+        <span class="text-[13px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+          Pontó
+        </span>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[760px] px-5 pb-20 pt-[88px] sm:px-6 sm:pb-28 sm:pt-[108px]">
+      <!-- Título y subtítulo limpios sin badges ni etiquetas arriba -->
+      <div class="text-center">
+        <h1 class="apple-reveal text-[38px] font-semibold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F] sm:text-[52px] lg:text-[60px]">
+          Prioridades por pueblo
+        </h1>
+        <p class="apple-reveal apple-reveal-delay-1 mx-auto mt-4 max-w-[560px] text-[18px] font-normal leading-[1.45] tracking-[-0.015em] text-[#86868B] sm:text-[20px]">
+          Toma menos de 2 minutos y es 100% anónima. Elige las necesidades más urgentes de tu comunidad.
+        </p>
+      </div>
+
+      <!-- Tarjeta central limpia -->
+      <section
+        aria-label="Formulario de prioridades ciudadanas"
+        class="apple-reveal apple-reveal-delay-2 mt-10 rounded-[28px] bg-white p-7 sm:mt-12 sm:p-11 lg:p-12"
+      >
+        <form id="encuesta-prioridades-form" class="space-y-10" novalidate>
+          <!-- Pregunta 1: Pueblo -->
+          <div>
+            <label
+              for="pueblo"
+              class="block text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#1D1D1F] sm:text-[21px]"
+            >
+              1. ¿A qué pueblo del distrito perteneces o representas?
+            </label>
+
+            <div class="relative mt-4">
+              <select
+                id="pueblo"
+                name="pueblo"
+                required
+                class="w-full appearance-none rounded-2xl border border-transparent bg-[#F5F5F7] px-5 py-4 pr-12 text-[16px] font-medium text-[#1D1D1F] transition-all duration-200 hover:bg-[#EFEFF4] focus:border-[#A43025] focus:bg-[#F9ECEA]/50 focus:outline-none focus:ring-2 focus:ring-[#A43025]/20"
+              >
+                <option value="" disabled selected>Selecciona tu pueblo…</option>
+                <optgroup label="Capital">
+                  <option value="Pontó">Pontó</option>
+                </optgroup>
+                <optgroup label="Centros Poblados">
+                  <option value="Conin">Conin</option>
+                  <option value="San Miguel">San Miguel</option>
+                </optgroup>
+                <optgroup label="Anexos">
+                  {anexos.map((anexo) => (
+                    <option value={anexo}>{anexo}</option>
+                  ))}
+                </optgroup>
+              </select>
+              <svg
+                class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6E73]"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="h-px bg-black/[0.06]"></div>
+
+          <!-- Pregunta 2: Residencia actual -->
+          <fieldset>
+            <legend class="block text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#1D1D1F] sm:text-[21px]">
+              2. ¿Dónde resides actualmente?
+            </legend>
+
+            <div class="mt-4 flex flex-wrap gap-2.5 sm:gap-3">
+              {opcionesResidencia.map((opcion, idx) => (
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="residencia"
+                    value={opcion}
+                    required={idx === 0}
+                    class="peer sr-only"
+                  />
+                  <span class="inline-flex items-center rounded-full bg-[#F5F5F7] px-5 py-3 text-[15px] font-medium text-[#1D1D1F] transition-all duration-200 hover:bg-[#F9ECEA] hover:text-[#A43025] peer-checked:bg-[#A43025] peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#A43025]">
+                    {opcion}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="h-px bg-black/[0.06]"></div>
+
+          <!-- Pregunta 3: Necesidad más urgente -->
+          <fieldset>
+            <legend class="block text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#1D1D1F] sm:text-[21px]">
+              3. ¿Cuál es la necesidad más urgente en <span data-pueblo-nombre>tu pueblo</span>?
+            </legend>
+
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              {opcionesPrioridades.map((opcion) => (
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="prioridad1"
+                    value={opcion}
+                    required
+                    class="peer sr-only"
+                  />
+                  <span class="flex h-full items-center justify-between gap-3 rounded-2xl border-[1.5px] border-transparent bg-[#F5F5F7] px-5 py-4 text-[15px] font-medium leading-[1.35] text-[#1D1D1F] transition-all duration-200 hover:bg-[#EFEFF4] peer-checked:border-[#A43025] peer-checked:bg-[#F9ECEA] peer-checked:text-[#1D1D1F] peer-checked:[&_.check-dot]:bg-[#A43025] peer-checked:[&_.check-dot]:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#A43025]">
+                    <span>{opcion}</span>
+                    <span class="check-dot flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-transparent transition-colors">
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.25 5 8.75 9.5 3.75" />
+                      </svg>
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="h-px bg-black/[0.06]"></div>
+
+          <!-- Pregunta 4: Segunda prioridad -->
+          <fieldset>
+            <legend class="block text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#1D1D1F] sm:text-[21px]">
+              4. ¿Cuál consideras la segunda prioridad en <span data-pueblo-nombre>tu pueblo</span>?
+            </legend>
+
+            <div id="prioridad2-grid" class="mt-4 grid gap-3 sm:grid-cols-2">
+              {opcionesPrioridades.map((opcion) => (
+                <label data-p2-label={opcion} class="cursor-pointer transition-opacity duration-200">
+                  <input
+                    type="radio"
+                    name="prioridad2"
+                    value={opcion}
+                    required
+                    class="peer sr-only"
+                  />
+                  <span class="flex h-full items-center justify-between gap-3 rounded-2xl border-[1.5px] border-transparent bg-[#F5F5F7] px-5 py-4 text-[15px] font-medium leading-[1.35] text-[#1D1D1F] transition-all duration-200 hover:bg-[#EFEFF4] peer-checked:border-[#A43025] peer-checked:bg-[#F9ECEA] peer-checked:text-[#1D1D1F] peer-checked:[&_.check-dot]:bg-[#A43025] peer-checked:[&_.check-dot]:text-white peer-disabled:cursor-not-allowed peer-disabled:hover:bg-[#F5F5F7] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#A43025]">
+                    <span class="flex flex-col">
+                      <span>{opcion}</span>
+                      <span data-p2-hint class="mt-0.5 hidden text-[11px] font-normal text-[#86868B]">
+                        Elegida como 1.ª prioridad
+                      </span>
+                    </span>
+                    <span class="check-dot flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-transparent transition-colors">
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.25 5 8.75 9.5 3.75" />
+                      </svg>
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="h-px bg-black/[0.06]"></div>
+
+          <!-- Pregunta 5 (opcional): Propuesta concreta -->
+          <div>
+            <div class="flex items-baseline justify-between gap-3">
+              <label
+                for="propuesta"
+                class="block text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#1D1D1F] sm:text-[21px]"
+              >
+                5. En una frase, ¿qué proyecto o solución concreta propones para <span data-pueblo-nombre>tu pueblo</span>?
+              </label>
+              <span class="shrink-0 text-[13px] font-normal text-[#86868B]">Opcional</span>
+            </div>
+
+            <textarea
+              id="propuesta"
+              name="propuesta"
+              rows="3"
+              maxlength="240"
+              placeholder="Ej. Mejorar el reservorio de agua y revestir el canal principal antes de la época seca…"
+              class="mt-4 w-full resize-none rounded-2xl border border-transparent bg-[#F5F5F7] px-5 py-4 text-[15px] leading-[1.55] text-[#1D1D1F] placeholder-[#86868B] transition-all duration-200 hover:bg-[#EFEFF4] focus:border-[#A43025] focus:bg-[#F9ECEA]/50 focus:outline-none focus:ring-2 focus:ring-[#A43025]/20"
+            ></textarea>
+            <p id="propuesta-counter" class="mt-2 text-right text-[12px] text-[#86868B]">
+              0 / 240
+            </p>
+          </div>
+
+          <!-- Mensaje de validación discreto -->
+          <p
+            id="encuesta-error"
+            role="alert"
+            class="hidden rounded-2xl bg-[#F9ECEA] px-4 py-3 text-[14px] font-medium text-[#A43025]"
+          ></p>
+
+          <!-- Botón de envío pill en #0071E3 -->
+          <div class="pt-2 text-center">
+            <button
+              id="encuesta-submit-btn"
+              type="submit"
+              class="apple-pill w-full sm:w-auto sm:min-w-[220px]"
+            >
+              Enviar opinión
+            </button>
+            <p class="mt-3 text-[12px] text-[#86868B]">
+              No solicitamos correo electrónico, teléfono ni datos personales.
+            </p>
+          </div>
+        </form>
+
+        <!-- Pantalla de confirmación (oculta hasta enviar) -->
+        <div id="encuesta-gracias" class="hidden py-6 text-center sm:py-10" tabindex="-1">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F9ECEA] text-[#A43025]">
+            <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <h2 class="mt-6 text-[28px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#1D1D1F] sm:text-[36px]">
+            ¡Gracias! Tu opinión por <span data-pueblo-nombre>tu pueblo</span> ha sido registrada.
+          </h2>
+          <p class="mx-auto mt-3 max-w-[460px] text-[16px] leading-[1.55] text-[#86868B]">
+            Tu respuesta es 100% anónima. Así van las prioridades reportadas en tiempo real:
+          </p>
+
+          <!-- Gráficos en tiempo real con stats.porPueblo[puebloSeleccionado] y stats.distrito -->
+          <div id="stats-resultados-wrap" class="mt-8 hidden space-y-5 text-left">
+            <!-- Gráfico 1: Resultados del pueblo seleccionado -->
+            <div id="stats-pueblo-card" class="rounded-[22px] bg-[#F5F5F7] p-6 sm:p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                  Prioridades en <span data-pueblo-nombre>tu pueblo</span>
+                </h3>
+                <span id="stats-pueblo-total" class="text-[13px] font-medium text-[#86868B]"></span>
+              </div>
+              <div id="stats-pueblo-bars" class="mt-5 space-y-4"></div>
+            </div>
+
+            <!-- Gráfico 2: Resultados generales del distrito -->
+            <div id="stats-distrito-card" class="rounded-[22px] bg-[#F5F5F7] p-6 sm:p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                  Panorama de todo Pontó
+                </h3>
+                <span id="stats-distrito-total" class="text-[13px] font-medium text-[#86868B]"></span>
+              </div>
+              <div id="stats-distrito-bars" class="mt-5 space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- Botones para compartir en WhatsApp y Facebook -->
+          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={whatsappShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1D1D1F] px-6 py-3 text-[15px] font-medium text-white transition-opacity duration-200 hover:opacity-85 sm:w-auto"
+            >
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+              </svg>
+              <span>Compartir en WhatsApp</span>
+            </a>
+
+            <a
+              href={facebookShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#A43025] px-6 py-3 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#84231A] sm:w-auto"
+            >
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.403 24 24 23.403 24 22.674V1.326C24 .597 23.403 0 22.675 0z" />
+              </svg>
+              <span>Compartir en Facebook</span>
+            </a>
+          </div>
+
+          <!-- Enlace para volver a distritoponto.me -->
+          <div class="mt-9">
+            <a
+              href="/"
+              class="inline-flex items-center gap-1 text-[15px] font-medium text-[#A43025] transition-colors hover:text-[#84231A] hover:underline"
+            >
+              <span>Volver a distritoponto.me</span>
+              <span aria-hidden="true" class="text-[18px] leading-none">›</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const GOOGLE_SCRIPT_URL =
+        'https://script.google.com/macros/s/AKfycbz7gDFzRxoi_iyuSiDn8jdj0N6BYy0XtlAw82e3qqK_mOE7SYoZWkfXAX5u0f6qg1pM/exec';
+
+      interface StatItem {
+        label: string;
+        count: number | null;
+        percent: number;
+      }
+
+      interface NormalizedBucket {
+        total: number | null;
+        items: StatItem[];
+      }
+
+      const METADATA_KEYS = new Set([
+        'total',
+        'totalRespuestas',
+        'totalVotos',
+        'respuestas',
+        'participantes',
+        'count',
+        'pueblo',
+        'nombre',
+      ]);
+
+      function parseStatArray(arr: unknown[]): StatItem[] {
+        const raw = arr
+          .map((entry) => {
+            if (!entry || typeof entry !== 'object') return null;
+            const obj = entry as Record<string, unknown>;
+            const label = String(
+              obj.label ?? obj.nombre ?? obj.prioridad ?? obj.tema ?? obj.opcion ?? obj.name ?? ''
+            ).trim();
+            if (!label) return null;
+
+            const rawCount =
+              obj.votos ?? obj.count ?? obj.cantidad ?? obj.value ?? obj.total ?? null;
+            const count =
+              typeof rawCount === 'number' && Number.isFinite(rawCount) ? rawCount : null;
+
+            const rawPct = obj.porcentaje ?? obj.percent ?? obj.pct ?? null;
+            const explicitPct =
+              typeof rawPct === 'number' && Number.isFinite(rawPct) ? rawPct : null;
+
+            return { label, count, explicitPct };
+          })
+          .filter((item): item is { label: string; count: number | null; explicitPct: number | null } =>
+            Boolean(item)
+          );
+
+        const sumCounts = raw.reduce((acc, item) => acc + (item.count ?? 0), 0);
+
+        return raw
+          .map((item) => {
+            const percent =
+              item.explicitPct !== null
+                ? Math.round(item.explicitPct)
+                : sumCounts > 0 && item.count !== null
+                  ? Math.round((item.count / sumCounts) * 100)
+                  : 0;
+            return {
+              label: item.label,
+              count: item.count,
+              percent: Math.max(0, Math.min(100, percent)),
+            };
+          })
+          .sort((a, b) => (b.count ?? b.percent) - (a.count ?? a.percent));
+      }
+
+      function normalizeStatsBucket(bucket: unknown): NormalizedBucket {
+        if (!bucket) return { total: null, items: [] };
+
+        if (Array.isArray(bucket)) {
+          const items = parseStatArray(bucket);
+          const sum = items.reduce((acc, it) => acc + (it.count ?? 0), 0);
+          return { total: sum > 0 ? sum : null, items };
+        }
+
+        if (typeof bucket === 'object') {
+          const obj = bucket as Record<string, unknown>;
+          const rawTotal =
+            obj.total ?? obj.totalRespuestas ?? obj.respuestas ?? obj.participantes ?? obj.count ?? null;
+          const total =
+            typeof rawTotal === 'number' && Number.isFinite(rawTotal) ? rawTotal : null;
+
+          // Buscar colección anidada común si existe
+          const nestedKeys = [
+            'prioridades',
+            'resultados',
+            'conteo',
+            'counts',
+            'items',
+            'necesidades',
+            'porcentajes',
+            'data',
+            'breakdown',
+            'prioridad1',
+          ];
+
+          for (const key of nestedKeys) {
+            const nested = obj[key];
+            if (Array.isArray(nested)) {
+              const items = parseStatArray(nested);
+              const fallbackTotal = items.reduce((acc, it) => acc + (it.count ?? 0), 0);
+              return { total: total ?? (fallbackTotal > 0 ? fallbackTotal : null), items };
+            }
+            if (nested && typeof nested === 'object') {
+              const entries = Object.entries(nested as Record<string, unknown>).filter(
+                ([k, v]) => !METADATA_KEYS.has(k) && typeof v === 'number' && Number.isFinite(v)
+              ) as [string, number][];
+
+              if (entries.length > 0) {
+                const isPercentageMap = key === 'porcentajes';
+                const sum = entries.reduce((acc, [, v]) => acc + v, 0);
+                const items: StatItem[] = entries
+                  .map(([label, val]) => ({
+                    label,
+                    count: isPercentageMap ? null : val,
+                    percent: isPercentageMap
+                      ? Math.round(val)
+                      : sum > 0
+                        ? Math.round((val / sum) * 100)
+                        : 0,
+                  }))
+                  .sort((a, b) => (b.count ?? b.percent) - (a.count ?? a.percent));
+
+                return {
+                  total: total ?? (!isPercentageMap && sum > 0 ? sum : null),
+                  items,
+                };
+              }
+            }
+          }
+
+          // Mapa plano { "Agua potable y saneamiento": 12, ... }
+          const flatEntries = Object.entries(obj).filter(
+            ([k, v]) => !METADATA_KEYS.has(k) && typeof v === 'number' && Number.isFinite(v)
+          ) as [string, number][];
+
+          if (flatEntries.length > 0) {
+            const sum = flatEntries.reduce((acc, [, v]) => acc + v, 0);
+            const items: StatItem[] = flatEntries
+              .map(([label, val]) => ({
+                label,
+                count: val,
+                percent: sum > 0 ? Math.round((val / sum) * 100) : 0,
+              }))
+              .sort((a, b) => (b.count ?? b.percent) - (a.count ?? a.percent));
+
+            return { total: total ?? (sum > 0 ? sum : null), items };
+          }
+
+          return { total, items: [] };
+        }
+
+        return { total: null, items: [] };
+      }
+
+      function renderStatsChart(
+        barsContainer: HTMLElement | null,
+        totalEl: HTMLElement | null,
+        bucket: unknown,
+        userPriority1 = '',
+        userPriority2 = ''
+      ) {
+        if (!barsContainer) return;
+
+        const { total, items } = normalizeStatsBucket(bucket);
+        barsContainer.innerHTML = '';
+
+        if (totalEl) {
+          totalEl.textContent =
+            total !== null ? `${total} ${total === 1 ? 'opinión' : 'opiniones'}` : '';
+        }
+
+        if (items.length === 0) {
+          const emptyNote = document.createElement('p');
+          emptyNote.className = 'text-[14px] text-[#86868B]';
+          emptyNote.textContent = 'Aún se están consolidando las respuestas de este grupo.';
+          barsContainer.appendChild(emptyNote);
+          return;
+        }
+
+        const normalizeCompare = (text: string) =>
+          text
+            .trim()
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+
+        const normP1 = normalizeCompare(userPriority1);
+        const normP2 = normalizeCompare(userPriority2);
+        const fills: HTMLElement[] = [];
+
+        items.forEach((item, index) => {
+          const normLabel = normalizeCompare(item.label);
+          const isUserPrimary = Boolean(normP1 && normLabel === normP1);
+          const isUserSecondary = Boolean(normP2 && normLabel === normP2);
+
+          const row = document.createElement('div');
+
+          const header = document.createElement('div');
+          header.className = 'flex items-baseline justify-between gap-3 text-[13px] leading-snug';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = isUserPrimary
+            ? 'font-semibold text-[#A43025]'
+            : index === 0 || isUserSecondary
+              ? 'font-semibold text-[#1D1D1F]'
+              : 'font-medium text-[#1D1D1F]/80';
+          labelSpan.textContent = isUserPrimary ? `${item.label} · Tu prioridad` : item.label;
+
+          const metricSpan = document.createElement('span');
+          metricSpan.className = isUserPrimary
+            ? 'shrink-0 tabular-nums font-semibold text-[#A43025]'
+            : 'shrink-0 tabular-nums font-semibold text-[#1D1D1F]';
+          metricSpan.textContent = `${item.percent}%`;
+
+          if (item.count !== null) {
+            const votesSpan = document.createElement('span');
+            votesSpan.className = 'ml-1.5 font-normal text-[#86868B]';
+            votesSpan.textContent = `(${item.count})`;
+            metricSpan.appendChild(votesSpan);
+          }
+
+          header.appendChild(labelSpan);
+          header.appendChild(metricSpan);
+
+          const track = document.createElement('div');
+          track.className = 'mt-2 h-2.5 w-full overflow-hidden rounded-full bg-black/[0.06]';
+
+          const fill = document.createElement('div');
+          const barColor = isUserPrimary
+            ? 'bg-[#A43025]'
+            : index === 0 || isUserSecondary
+              ? 'bg-[#1D1D1F]'
+              : 'bg-[#D2D2D7]';
+          fill.className = `h-full rounded-full ${barColor}`;
+          fill.style.width = '0%';
+          fill.style.transition = 'width 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
+          fill.dataset.targetWidth = `${item.percent}%`;
+          fills.push(fill);
+
+          track.appendChild(fill);
+          row.appendChild(header);
+          row.appendChild(track);
+          barsContainer.appendChild(row);
+        });
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            fills.forEach((fill) => {
+              fill.style.width = fill.dataset.targetWidth || '0%';
+            });
+          });
+        });
+      }
+
+      function initEncuestaPrioridades() {
+        const form = document.getElementById('encuesta-prioridades-form') as HTMLFormElement | null;
+        const thanksView = document.getElementById('encuesta-gracias');
+        const errorBox = document.getElementById('encuesta-error');
+        const submitBtn = document.getElementById('encuesta-submit-btn') as HTMLButtonElement | null;
+        const puebloSelect = document.getElementById('pueblo') as HTMLSelectElement | null;
+        const puebloTargets = document.querySelectorAll<HTMLElement>('[data-pueblo-nombre]');
+        const textarea = document.getElementById('propuesta') as HTMLTextAreaElement | null;
+        const counter = document.getElementById('propuesta-counter');
+
+        const statsWrap = document.getElementById('stats-resultados-wrap');
+        const puebloCard = document.getElementById('stats-pueblo-card');
+        const puebloBars = document.getElementById('stats-pueblo-bars');
+        const puebloTotal = document.getElementById('stats-pueblo-total');
+        const distritoCard = document.getElementById('stats-distrito-card');
+        const distritoBars = document.getElementById('stats-distrito-bars');
+        const distritoTotal = document.getElementById('stats-distrito-total');
+
+        if (!form || !thanksView || !submitBtn) return;
+
+        // Estado reactivo del pueblo seleccionado (actualiza textos en vivo sin borrar otras respuestas)
+        let puebloSeleccionado = puebloSelect?.value?.trim() || '';
+
+        const syncPuebloNombre = () => {
+          puebloSeleccionado = puebloSelect?.value?.trim() || '';
+          const tienePueblo = puebloSeleccionado.length > 0;
+          const textoMostrar = tienePueblo ? puebloSeleccionado : 'tu pueblo';
+
+          puebloTargets.forEach((el) => {
+            el.textContent = textoMostrar;
+            el.classList.toggle('font-bold', tienePueblo);
+            el.classList.toggle('text-[#1D1D1F]', tienePueblo);
+            el.classList.toggle('underline', tienePueblo);
+            el.classList.toggle('decoration-[#1D1D1F]/25', tienePueblo);
+            el.classList.toggle('decoration-2', tienePueblo);
+            el.classList.toggle('underline-offset-4', tienePueblo);
+          });
+        };
+
+        puebloSelect?.addEventListener('change', syncPuebloNombre);
+        syncPuebloNombre();
+
+        // Contador de caracteres opcional
+        if (textarea && counter) {
+          const updateCounter = () => {
+            counter.textContent = `${textarea.value.length} / ${textarea.maxLength}`;
+          };
+          textarea.addEventListener('input', updateCounter);
+          updateCounter();
+        }
+
+        // Deshabilitar y atenuar en Pregunta 4 la opción ya elegida en Pregunta 3
+        const p1Radios = form.querySelectorAll<HTMLInputElement>('input[name="prioridad1"]');
+        const p2Radios = form.querySelectorAll<HTMLInputElement>('input[name="prioridad2"]');
+
+        const syncPrioridad2 = () => {
+          const selectedP1 =
+            form.querySelector<HTMLInputElement>('input[name="prioridad1"]:checked')?.value || '';
+
+          p2Radios.forEach((radio) => {
+            const isSame = Boolean(selectedP1 && radio.value === selectedP1);
+            const label = radio.closest('label');
+            const hint = label?.querySelector<HTMLElement>('[data-p2-hint]');
+
+            radio.disabled = isSame;
+            if (isSame && radio.checked) {
+              radio.checked = false;
+            }
+
+            if (label) {
+              label.setAttribute('aria-disabled', String(isSame));
+              label.classList.toggle('opacity-40', isSame);
+              label.classList.toggle('cursor-not-allowed', isSame);
+              label.classList.toggle('cursor-pointer', !isSame);
+            }
+            if (hint) {
+              hint.classList.toggle('hidden', !isSame);
+            }
+          });
+        };
+
+        p1Radios.forEach((radio) => radio.addEventListener('change', syncPrioridad2));
+        syncPrioridad2();
+
+        const showError = (message: string) => {
+          if (!errorBox) return;
+          errorBox.textContent = message;
+          errorBox.classList.remove('hidden');
+        };
+
+        const clearError = () => {
+          if (!errorBox) return;
+          errorBox.textContent = '';
+          errorBox.classList.add('hidden');
+        };
+
+        form.addEventListener('input', clearError);
+        form.addEventListener('change', clearError);
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          clearError();
+
+          const formData = new FormData(form);
+          const pueblo = String(formData.get('pueblo') || '').trim();
+          const residencia = String(formData.get('residencia') || '').trim();
+          const prioridad1 = String(formData.get('prioridad1') || '').trim();
+          const prioridad2 = String(formData.get('prioridad2') || '').trim();
+          const propuesta = String(formData.get('propuesta') || '').trim();
+
+          if (!pueblo) {
+            showError('Selecciona a qué pueblo del distrito perteneces o representas.');
+            (document.getElementById('pueblo') as HTMLElement | null)?.focus();
+            return;
+          }
+          if (!residencia) {
+            showError('Indica dónde resides actualmente.');
+            return;
+          }
+          if (!prioridad1) {
+            showError('Elige la necesidad más urgente en tu pueblo.');
+            return;
+          }
+          if (!prioridad2) {
+            showError('Elige una segunda prioridad para tu pueblo.');
+            return;
+          }
+          if (prioridad1 === prioridad2) {
+            showError('Por favor selecciona una segunda prioridad diferente a la primera.');
+            return;
+          }
+
+          syncPuebloNombre();
+
+          const payload = {
+            pueblo,
+            residencia,
+            prioridad1,
+            prioridad2,
+            propuesta,
+          };
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando…';
+
+          try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8',
+              },
+              body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+              throw new Error(`Error HTTP ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (!result || result.status !== 'ok') {
+              throw new Error('La respuesta del servidor no confirmó el registro.');
+            }
+
+            const stats = result.stats;
+
+            form.classList.add('hidden');
+            thanksView.classList.remove('hidden');
+            thanksView.classList.add('apple-reveal');
+
+            if (stats && statsWrap) {
+              const porPuebloMap = stats.porPueblo as Record<string, unknown> | undefined;
+              const statsPueblo = porPuebloMap?.[puebloSeleccionado];
+              const statsDistrito = stats.distrito;
+
+              const hasPuebloStats = Boolean(statsPueblo);
+              const hasDistritoStats = Boolean(statsDistrito);
+
+              if (hasPuebloStats || hasDistritoStats) {
+                statsWrap.classList.remove('hidden');
+
+                if (puebloCard) {
+                  puebloCard.classList.toggle('hidden', !hasPuebloStats);
+                  if (hasPuebloStats) {
+                    renderStatsChart(puebloBars, puebloTotal, statsPueblo, prioridad1, prioridad2);
+                  }
+                }
+
+                if (distritoCard) {
+                  distritoCard.classList.toggle('hidden', !hasDistritoStats);
+                  if (hasDistritoStats) {
+                    renderStatsChart(
+                      distritoBars,
+                      distritoTotal,
+                      statsDistrito,
+                      prioridad1,
+                      prioridad2
+                    );
+                  }
+                }
+              }
+            }
+
+            thanksView.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch {
+            showError('No se pudo registrar tu opinión en este momento. Inténtalo nuevamente.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar opinión';
+          }
+        });
+      }
+
+      document.addEventListener('astro:page-load', initEncuestaPrioridades);
+    </script>
+  </body>
+</html>

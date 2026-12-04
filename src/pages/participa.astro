@@ -1,75 +1,291 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+interface Encuesta {
+  titulo: string;
+  descripcion: string;
+  duracion: string;
+  estado: 'activa' | 'proximamente';
+  url: string;
+}
+
+/**
+ * Edita este arreglo para agregar, activar o actualizar las encuestas de Pontó.
+ * - estado: 'activa' habilita el botón "Participar".
+ *   - Si `url` es una ruta interna (ej. '/encuesta-prioridades'), dirige directamente a esa página.
+ *   - Si `url` es un enlace externo (ej. Google Forms con `?embedded=true`), se abre en modal con iframe.
+ * - estado: 'proximamente' muestra el botón desactivado "Próximamente".
+ */
+const encuestas: Encuesta[] = [
+  {
+    titulo: 'Prioridades por pueblo',
+    descripcion:
+      'Participa de forma 100% anónima y elige las necesidades más urgentes de tu capital, centro poblado o anexo.',
+    duracion: '2 min',
+    estado: 'activa',
+    url: '/encuesta-prioridades',
+  },
+  {
+    titulo: 'Caminos Rurales y Transitabilidad',
+    descripcion:
+      'Ayúdanos a identificar los tramos críticos, trochas y puentes que requieren mantenimiento antes de las lluvias.',
+    duracion: '4 min',
+    estado: 'proximamente',
+    url: '',
+  },
+  {
+    titulo: 'Conectividad y Educación Digital',
+    descripcion:
+      'Comparte cómo funciona la señal móvil y el acceso a internet en las escuelas y caseríos de tu sector.',
+    duracion: '2 min',
+    estado: 'proximamente',
+    url: '',
+  },
+];
 ---
 
-<Layout title="Participa por Pontó | Pukapacha">
-  <main class="min-h-screen bg-stone-50 text-stone-900">
-    <!-- Header banner con paleta Pukapacha -->
-    <section class="relative isolate overflow-hidden bg-gradient-to-br from-[#240c07] via-[#4d190f] to-[#7c2b1a] px-5 py-24 text-center text-white sm:px-8 sm:py-32">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(249,115,22,0.22),transparent_40%),linear-gradient(135deg,rgba(36,14,8,0.92),transparent_70%)]"></div>
-      
-      <div class="relative mx-auto max-w-4xl">
-        <p class="mb-4 text-xs font-black uppercase tracking-[0.28em] text-amber-300">
-          Voz Ciudadana y Compromiso
-        </p>
-        <!-- Título grande y centrado -->
-        <h1 class="text-4xl font-black tracking-tight drop-shadow-xl sm:text-6xl lg:text-7xl">
-          Participa por Pontó
+<Layout
+  title="Encuestas | Distrito de Pontó"
+  description="Participa en las encuestas comunitarias y ayuda a definir las prioridades de desarrollo del distrito de Pontó, Huari, Áncash."
+>
+  <div class="bg-white text-[#1D1D1F]">
+    <!-- Encabezado minimalista estilo apple.com -->
+    <section class="mx-auto max-w-[1120px] px-5 pb-24 pt-16 sm:px-6 sm:pb-32 sm:pt-24 lg:px-8 lg:pt-28">
+      <div class="mx-auto max-w-[700px] text-center">
+        <h1 class="apple-reveal text-[44px] font-semibold leading-[1.04] tracking-[-0.03em] text-[#1D1D1F] sm:text-[64px] lg:text-[76px]">
+          Encuestas
         </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-stone-200 sm:text-xl">
-          Este espacio es tuyo: comunero, vecino, joven o residente pontonino. Aporta tus ideas, suma propuestas y construyamos juntos el futuro de la tierra colorada.
+        <p class="apple-reveal apple-reveal-delay-1 mx-auto mt-5 max-w-[600px] text-[19px] font-normal leading-[1.4] tracking-[-0.015em] text-[#86868B] sm:text-[22px]">
+          Tu opinión orienta las prioridades de nuestra capital, centros poblados y 14 anexos.
         </p>
       </div>
-    </section>
 
-    <!-- Contenido provisional -->
-    <section class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
-      <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <div class="rounded-3xl border border-stone-200 bg-white p-8 shadow-sm sm:p-10">
-          <h2 class="text-2xl font-black text-stone-950 sm:text-3xl">Canales de Participación</h2>
-          <p class="mt-4 text-base leading-7 text-stone-600">
-            Aquí los vecinos y organizaciones comunales podrán registrar sus iniciativas, sumarse a los comités vecinales y participar en las mesas de diálogo que se coordinan para el desarrollo de Pontó.
-          </p>
+      <!-- Grid responsivo de encuestas -->
+      <div class="apple-reveal apple-reveal-delay-2 mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        {encuestas.map((encuesta) => {
+          const esActiva = encuesta.estado === 'activa';
+          const esRutaInterna = encuesta.url.startsWith('/');
 
-          <div class="mt-6 space-y-4">
-            <div class="rounded-2xl border border-orange-100 bg-[#fdfaf8] p-5">
-              <h3 class="font-black text-stone-900">Mesas de Trabajo Comunal</h3>
-              <p class="mt-1 text-sm text-stone-600">Espacios de debate organizados por comisiones de regantes, productores y directivas de caseríos.</p>
-            </div>
-            <div class="rounded-2xl border border-orange-100 bg-[#fdfaf8] p-5">
-              <h3 class="font-black text-stone-900">Red de Pontoninos en Otras Ciudades</h3>
-              <p class="mt-1 text-sm text-stone-600">Enlace con paisanos en Lima, Chimbote, Huaraz y el extranjero interesados en apoyar proyectos distritales.</p>
-            </div>
-          </div>
-        </div>
+          return (
+            <article class="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-8 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-10">
+              <div>
+                <h2 class="text-[26px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#1D1D1F]">
+                  {encuesta.titulo}
+                </h2>
 
-        <!-- Formulario provisional de contacto/propuestas -->
-        <div class="rounded-3xl border border-amber-400/30 bg-[#240c07] p-8 text-white shadow-xl">
-          <h3 class="text-xl font-black text-white">Envía tu Aporte o Idea</h3>
-          <p class="mt-1 text-xs text-stone-300">Déjanos tu mensaje para integrarlo a las asambleas comunales.</p>
+                <p class="mt-3.5 text-[15px] leading-[1.6] tracking-[-0.01em] text-[#6E6E73]">
+                  {encuesta.descripcion}
+                </p>
+              </div>
 
-          <form class="mt-6 space-y-4" onsubmit="event.preventDefault(); document.getElementById('msg-exito-participa').classList.remove('hidden'); this.reset();">
-            <div>
-              <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-stone-300">Nombre o Asociación</label>
-              <input type="text" id="nombre" required placeholder="Tu nombre o grupo comunal" class="mt-1.5 w-full rounded-xl border border-stone-700 bg-stone-900/80 px-4 py-2.5 text-sm text-white placeholder-stone-500 focus:border-amber-400 focus:outline-none" />
-            </div>
-            <div>
-              <label for="comunidad" class="block text-xs font-bold uppercase tracking-wider text-stone-300">Caserío / Sector</label>
-              <input type="text" id="comunidad" required placeholder="Ej. Pontó Centro, Huaytuna, etc." class="mt-1.5 w-full rounded-xl border border-stone-700 bg-stone-900/80 px-4 py-2.5 text-sm text-white placeholder-stone-500 focus:border-amber-400 focus:outline-none" />
-            </div>
-            <div>
-              <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-stone-300">Tu mensaje o propuesta</label>
-              <textarea id="mensaje" rows="3" required placeholder="¿Cómo te gustaría colaborar o qué proyecto propones?" class="mt-1.5 w-full rounded-xl border border-stone-700 bg-stone-900/80 px-4 py-2.5 text-sm text-white placeholder-stone-500 focus:border-amber-400 focus:outline-none"></textarea>
-            </div>
-            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 py-3 text-sm font-black uppercase tracking-wider text-stone-950 transition hover:brightness-110">
-              Registrar Participación
-            </button>
-            <div id="msg-exito-participa" class="hidden rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-center text-xs font-bold text-amber-300">
-              ✓ ¡Gracias por tu compromiso con Pontó! Tu iniciativa ha sido recibida.
-            </div>
-          </form>
-        </div>
+              <div class="mt-9 flex flex-col gap-5">
+                <div class="inline-flex items-center gap-2 text-[13px] font-medium text-[#86868B]">
+                  <svg
+                    class="h-4 w-4 shrink-0"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    aria-hidden="true"
+                  >
+                    <circle cx="10" cy="10" r="7.25" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6.25V10l2.5 1.5" />
+                  </svg>
+                  <span>Duración aproximada: {encuesta.duracion}</span>
+                </div>
+
+                <div>
+                  {esActiva ? (
+                    esRutaInterna ? (
+                      <a href={encuesta.url} class="apple-pill w-full sm:w-auto">
+                        Participar
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        data-open-survey
+                        data-survey-title={encuesta.titulo}
+                        data-survey-url={encuesta.url}
+                        aria-haspopup="dialog"
+                        class="apple-pill w-full sm:w-auto"
+                      >
+                        Participar
+                      </button>
+                    )
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      class="inline-flex w-full cursor-not-allowed items-center justify-center rounded-full bg-[#1D1D1F]/10 px-7 py-[13px] text-[15px] font-medium leading-[1.2] tracking-[-0.01em] text-[#1D1D1F]/45 opacity-60 sm:w-auto"
+                    >
+                      Próximamente
+                    </button>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
-  </main>
+
+    <!-- Modal centrado con fondo difuminado (backdrop-blur) e iframe responsivo -->
+    <div
+      id="encuesta-modal-overlay"
+      class="apple-modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="encuesta-modal-title"
+    >
+      <div class="apple-modal-panel relative flex h-[86vh] w-full max-w-[820px] flex-col overflow-hidden rounded-[28px] bg-white text-[#1D1D1F]">
+        <!-- Cabecera limpia con enlace discreto para abrir en pestaña nueva y botón cerrar -->
+        <div class="flex items-center justify-between gap-4 px-6 py-4 sm:px-8 sm:py-5">
+          <div class="min-w-0">
+            <h2
+              id="encuesta-modal-title"
+              class="truncate text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F] sm:text-[20px]"
+            >
+              Encuesta
+            </h2>
+            <a
+              id="encuesta-external-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-0.5 inline-flex items-center gap-1 text-[13px] font-normal text-[#A43025] hover:text-[#84231A] hover:underline"
+            >
+              <span>Abrir en pestaña nueva</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <button
+            id="encuesta-modal-close"
+            type="button"
+            aria-label="Cerrar encuesta"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8E8ED] text-[#1D1D1F] transition-colors duration-200 hover:bg-[#D2D2D7] focus:outline-2 focus:outline-offset-2 focus:outline-[#A43025]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" d="M4 4l8 8M12 4l-8 8" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Contenedor del iframe responsivo -->
+        <div class="relative flex-1 bg-[#F5F5F7]">
+          <div
+            id="encuesta-iframe-loader"
+            class="pointer-events-none absolute inset-0 flex items-center justify-center text-[14px] text-[#86868B]"
+          >
+            Cargando encuesta…
+          </div>
+
+          <iframe
+            id="encuesta-iframe"
+            title="Formulario de encuesta comunitaria de Pontó"
+            src="about:blank"
+            class="relative z-10 h-full w-full border-0 bg-transparent"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
 </Layout>
+
+<script>
+  function initEncuestasModal() {
+    const overlay = document.getElementById('encuesta-modal-overlay');
+    const closeBtn = document.getElementById('encuesta-modal-close');
+    const titleEl = document.getElementById('encuesta-modal-title');
+    const externalLink = document.getElementById('encuesta-external-link') as HTMLAnchorElement | null;
+    const iframe = document.getElementById('encuesta-iframe') as HTMLIFrameElement | null;
+    const loader = document.getElementById('encuesta-iframe-loader');
+    const triggers = document.querySelectorAll<HTMLButtonElement>('[data-open-survey]');
+
+    if (!overlay || !closeBtn || !titleEl || !externalLink || !iframe) return;
+
+    let lastTrigger: HTMLElement | null = null;
+
+    const getExternalUrl = (rawUrl: string) => {
+      try {
+        const parsed = new URL(rawUrl);
+        parsed.searchParams.delete('embedded');
+        return parsed.toString();
+      } catch {
+        return rawUrl;
+      }
+    };
+
+    const openSurveyModal = (title: string, url: string, trigger: HTMLElement) => {
+      lastTrigger = trigger;
+      titleEl.textContent = title;
+      externalLink.href = getExternalUrl(url);
+
+      if (loader) loader.classList.remove('hidden');
+      iframe.src = url;
+
+      overlay.classList.remove('hidden', 'is-open');
+      overlay.classList.add('flex');
+      overlay.setAttribute('aria-hidden', 'false');
+
+      void overlay.offsetWidth;
+      overlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus({ preventScroll: true });
+    };
+
+    const closeSurveyModal = () => {
+      if (overlay.classList.contains('hidden')) return;
+      overlay.classList.remove('is-open', 'flex');
+      overlay.classList.add('hidden');
+      overlay.setAttribute('aria-hidden', 'true');
+      iframe.src = 'about:blank';
+      document.body.style.overflow = '';
+      lastTrigger?.focus({ preventScroll: true });
+    };
+
+    iframe.addEventListener('load', () => {
+      if (iframe.src && iframe.src !== 'about:blank' && loader) {
+        loader.classList.add('hidden');
+      }
+    });
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const title = btn.dataset.surveyTitle || 'Encuesta';
+        const url = btn.dataset.surveyUrl || '';
+        if (!url) return;
+        openSurveyModal(title, url, btn);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeSurveyModal);
+
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) {
+        closeSurveyModal();
+      }
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !overlay.classList.contains('hidden')) {
+        closeSurveyModal();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        window.removeEventListener('keydown', handleKeyDown);
+        document.body.style.overflow = '';
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initEncuestasModal);
+</script>

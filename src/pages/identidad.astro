@@ -1,26 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// Datos de Organización Territorial Oficial
 const capital = {
   nombre: 'Pontó',
-  tipo: 'Capital Distrital',
   altitud: '3,140 m s. n. m.',
-  descripcion: 'Sede administrativa, centro cívico, cultural e institucional del distrito de Pontó. Fundada tras la histórica reubicación desde Pontó Viejo sobre una meseta segura y fértil a 3,140 m s. n. m.',
+  descripcion:
+    'Sede administrativa, centro cívico, cultural e institucional del distrito de Pontó. Fundada tras la histórica reubicación desde Pontó Viejo sobre una meseta segura y fértil a 3,140 m s. n. m.',
   atributos: ['Sede Municipal', 'Centro Cívico y Parroquial', 'Eje de Servicios Públicos'],
 };
 
 const centrosPoblados = [
   {
     nombre: 'San Miguel',
-    tipo: 'Centro Poblado',
-    descripcion: 'Pilar histórico de organización comunal, dinamismo vecinal y festividad tradicional en la cuenca distrital.',
+    descripcion:
+      'Pilar histórico de organización comunal, dinamismo vecinal y festividad tradicional en la cuenca distrital.',
     zona: 'Cuenca Media',
   },
   {
     nombre: 'Conin',
-    tipo: 'Centro Poblado',
-    descripcion: 'Eje estratégico de integración social, producción agropecuaria y articulación entre comunidades campesinas.',
+    descripcion:
+      'Eje estratégico de integración social, producción agropecuaria y articulación entre comunidades campesinas.',
     zona: 'Corredor Productivo',
   },
 ];
@@ -42,47 +41,30 @@ const anexos = [
   { nombre: 'Parashapampa', detalle: 'Altas mesetas' },
 ];
 
-// Límites cardinales estructurados
 const limitesCardinales = [
   {
     rumbo: 'Norte',
-    sigla: 'N',
     jurisdiccion: 'Provincia de Antonio Raymondi',
     distrito: 'Distrito de Aczo',
     detalle: 'Frontera septentrional articulada directamente con la vecina provincia raymondina.',
-    badgeClass: 'bg-orange-600 text-white',
-    cardBorder: 'hover:border-orange-400',
-    accentText: 'text-[#8c2d19]',
   },
   {
     rumbo: 'Sur',
-    sigla: 'S',
     jurisdiccion: 'Provincia de Huari',
     distrito: 'Distrito de Chana',
     detalle: 'Límite meridional que enlaza con las cuencas altas y valles agropecuarios contiguos.',
-    badgeClass: 'bg-amber-600 text-white',
-    cardBorder: 'hover:border-amber-400',
-    accentText: 'text-[#7c2d12]',
   },
   {
     rumbo: 'Este',
-    sigla: 'E',
     jurisdiccion: 'Provincia de Huari',
     distrito: 'Distrito de Huacachi',
     detalle: 'Frontera oriental que se proyecta hacia los cañones y vertientes del río Puchca.',
-    badgeClass: 'bg-red-700 text-white',
-    cardBorder: 'hover:border-red-400',
-    accentText: 'text-[#991b1b]',
   },
   {
     rumbo: 'Oeste',
-    sigla: 'O',
     jurisdiccion: 'Provincia de Huari',
     distrito: 'Cajay, Rahuapampa y Huachis',
     detalle: 'Triple confluencia territorial con el corredor vial y productivo del centro de Huari.',
-    badgeClass: 'bg-stone-800 text-white',
-    cardBorder: 'hover:border-stone-500',
-    accentText: 'text-stone-900',
   },
 ];
 ---
@@ -91,632 +73,343 @@ const limitesCardinales = [
   title="Identidad e Historia de Pontó | Pukapacha · Tierra Colorada"
   description="Conoce la historia, toponimia (Puntuu y Punta), creación del 30 de septiembre de 1943, altitud de 3,140 m s. n. m. y organización política de Pontó, Huari, Áncash."
 >
-  <div class="min-h-screen bg-[#faf6f2] text-stone-900">
-    <!-- BLOQUE 1: HERO DE HISTORIA (Emotivo: Origen del nombre, aluvión y resiliencia) -->
-    <section class="relative isolate overflow-hidden bg-gradient-to-br from-[#200a05] via-[#43150c] to-[#782817] px-5 pb-28 pt-24 text-white sm:px-8 sm:pb-36 sm:pt-32 lg:px-10">
-      <!-- Resplandores ambientales cálidos de Tierra Colorada -->
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_15%,rgba(249,115,22,0.24),transparent_45%),linear-gradient(135deg,rgba(32,10,5,0.95),transparent_70%)]"></div>
-      <div class="absolute -right-20 top-16 h-80 w-80 rounded-full border border-amber-400/20 bg-amber-500/10 blur-3xl"></div>
-      <div class="absolute -left-20 bottom-10 h-72 w-72 rounded-full border border-orange-500/20 bg-orange-600/10 blur-3xl"></div>
-
-      <div class="relative mx-auto max-w-5xl text-center">
-        <!-- Badge institucional -->
-        <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-black uppercase tracking-[0.24em] text-amber-300 backdrop-blur-md">
-          <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-          Memoria, Resiliencia y Raíces Vivas
-        </span>
-
-        <!-- Título emotivo -->
-        <h1 class="mt-6 text-4xl font-black tracking-tight drop-shadow-2xl sm:text-6xl lg:text-7xl">
-          <span class="inline-block animate-gradient bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-[length:200%_auto] bg-clip-text text-transparent transition-transform duration-500 hover:scale-105 cursor-default pb-1">
-            Renacido de la Tierra Colorada
-          </span>
+  <div class="bg-white text-[#1D1D1F]">
+    <!-- BLOQUE 1: HERO DE HISTORIA (Modo oscuro puro #000000 estilo Apple) -->
+    <section class="bg-[#000000] px-5 pb-24 pt-20 text-[#F5F5F7] sm:px-6 sm:pb-32 sm:pt-28 lg:px-8">
+      <div class="mx-auto max-w-[880px] text-center">
+        <h1 class="apple-reveal text-[40px] font-semibold leading-[1.06] tracking-[-0.03em] text-[#F5F5F7] sm:text-[60px] lg:text-[72px]">
+          Renacido de la <span class="text-[#A43025]">Tierra Colorada</span>
         </h1>
 
-        <!-- Narrativa histórica del aluvión y del origen del nombre -->
-        <div class="mx-auto mt-8 max-w-3xl space-y-5 text-base leading-8 text-stone-200 sm:text-lg sm:leading-9">
+        <div class="apple-reveal apple-reveal-delay-1 mx-auto mt-8 max-w-[700px] space-y-5 text-[17px] leading-[1.65] text-[#86868B] sm:text-[19px]">
           <p>
-            En la margen derecha del río Puchca, en el corazón de la provincia de Huari, la historia de Pontó une dos orígenes inseparables: la floración fecunda del quechua <strong class="text-amber-300">"Puntuu"</strong> y la firmeza del cerro en <strong class="text-amber-300">"Punta"</strong> que custodiaba a <strong class="text-white">Pontó Viejo</strong>.
+            En la margen derecha del río Puchca, en el corazón de la provincia de Huari, la historia de Pontó une dos orígenes inseparables: la floración fecunda del quechua <strong class="font-semibold text-[#F5F5F7]">«Puntuu»</strong> y la firmeza del cerro en <strong class="font-semibold text-[#F5F5F7]">«Punta»</strong> que custodiaba a <strong class="font-semibold text-[#F5F5F7]">Pontó Viejo</strong>.
           </p>
           <p>
-            Cuando un <strong class="text-amber-200">catastrófico aluvión</strong> arrasó por completo aquel antiguo asentamiento, los pobladores encontraron en la adversidad la mayor prueba de su entereza. Guiados por una resiliencia comunal inquebrantable, se reubicaron en una meseta alta y segura a <strong class="text-white">3,140 m s. n. m.</strong>, donde refundaron el <strong class="text-white">Pontó actual</strong>, erigido como capital de esperanza y desarrollo.
+            Cuando un catastrófico aluvión arrasó aquel antiguo asentamiento, los pobladores se reubicaron con entereza en una meseta alta y segura a <strong class="font-semibold text-[#F5F5F7]">3,140 m s. n. m.</strong>, donde refundaron el <strong class="font-semibold text-[#F5F5F7]">Pontó actual</strong>.
           </p>
         </div>
 
-        <!-- Cita emotiva destacada (Glassmorphism) -->
-        <div class="mx-auto mt-10 max-w-2xl rounded-2xl border border-amber-400/25 bg-white/5 p-6 backdrop-blur-md sm:p-7">
-          <svg class="mx-auto h-8 w-8 text-amber-400/70" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-          </svg>
-          <p class="mt-3 text-sm font-semibold italic text-amber-100 sm:text-base">
-            "Del dolor de Pontó Viejo nació la tenacidad del Pontó de hoy: una tierra colorada donde cada muro levantado es testimonio de vida y victoria comunitaria."
+        <blockquote class="apple-reveal apple-reveal-delay-2 mx-auto mt-10 max-w-[640px] rounded-[24px] bg-[#1D1D1F] p-7 sm:p-8">
+          <p class="text-[16px] leading-[1.6] text-[#F5F5F7] sm:text-[18px]">
+            «Del dolor de Pontó Viejo nació la tenacidad del Pontó de hoy: una tierra colorada donde cada muro levantado es testimonio de vida y victoria comunitaria.»
           </p>
-          <span class="mt-3 block text-xs font-black uppercase tracking-widest text-amber-300">
-            — Memoria viva de la Tierra Colorada (Pukapacha)
-          </span>
-        </div>
+          <footer class="mt-3 text-[13px] font-medium text-[#86868B]">
+            Memoria viva de la Tierra Colorada (Pukapacha)
+          </footer>
+        </blockquote>
       </div>
     </section>
 
-    <!-- BLOQUE 2: TARJETAS DE DATOS (STATS GRID: Creación Oficial, Extensión, División Política y Cuenca) -->
-    <section class="relative z-20 -mt-16 px-5 pb-16 sm:px-8 sm:pb-24 lg:px-10">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <!-- Stat 1: Creación Política Oficial (30 de Septiembre, 1943) -->
-          <div class="group flex flex-col justify-between rounded-3xl border border-stone-200/90 bg-white p-7 shadow-xl shadow-stone-900/5 transition-all duration-300 hover:-translate-y-2 hover:border-orange-300 hover:shadow-2xl hover:shadow-orange-950/10">
+    <!-- BLOQUE 2: DATOS CLAVE DEL DISTRITO -->
+    <section class="bg-[#F5F5F7] px-5 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-[1120px]">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="apple-bento-card flex flex-col justify-between p-7">
             <div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-[#8c2d19] transition-transform duration-300 group-hover:scale-110">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F9ECEA] text-[#A43025]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
                 </svg>
               </div>
-              <p class="mt-5 text-xs font-black uppercase tracking-wider text-[#8c2d19]">Creación Política Oficial</p>
-              <h3 class="mt-1 text-2xl font-black tracking-tight text-stone-950">30 de Septiembre</h3>
-              <p class="text-lg font-bold text-stone-700">Año 1943</p>
+              <h3 class="mt-5 text-[24px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">30 de Septiembre</h3>
+              <p class="mt-0.5 text-[16px] font-medium text-[#A43025]">Año 1943 · Ley N° 9825</p>
             </div>
-            <div class="mt-5 border-t border-stone-100 pt-3 text-xs leading-5 text-stone-500">
-              Creado mediante la Ley 9825 en el primer gobierno del <strong>Presidente Manuel Prado Ugarteche</strong>.
-            </div>
-          </div>
+            <p class="mt-5 text-[13px] leading-[1.55] text-[#6E6E73]">
+              Creado en el primer gobierno del presidente <strong class="font-semibold text-[#1D1D1F]">Manuel Prado Ugarteche</strong>.
+            </p>
+          </article>
 
-          <!-- Stat 2: Extensión Territorial -->
-          <div class="group flex flex-col justify-between rounded-3xl border border-stone-200/90 bg-white p-7 shadow-xl shadow-stone-900/5 transition-all duration-300 hover:-translate-y-2 hover:border-amber-300 hover:shadow-2xl hover:shadow-orange-950/10">
+          <article class="apple-bento-card flex flex-col justify-between p-7">
             <div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-[#7c2d12] transition-transform duration-300 group-hover:scale-110">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F9ECEA] text-[#A43025]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934a1.12 1.12 0 0 1-1.006 0L9.503 3.316a1.12 1.12 0 0 0-1.006 0L3.622 5.753C3.24 5.944 3 6.334 3 6.76v12.42c0 .836.88 1.38 1.628 1.006l3.869-1.934c.31-.155.696-.155 1.006 0l4.994 2.497a1.12 1.12 0 0 0 1.006 0Z" />
                 </svg>
               </div>
-              <p class="mt-5 text-xs font-black uppercase tracking-wider text-[#7c2d12]">Extensión Territorial</p>
-              <h3 class="mt-1 text-2xl font-black tracking-tight text-stone-950">118.29 km²</h3>
-              <p class="text-sm font-bold text-amber-700">4.27 % de Huari</p>
+              <h3 class="mt-5 text-[24px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">118.29 km²</h3>
+              <p class="mt-0.5 text-[15px] font-medium text-[#A43025]">4.27 % de Huari</p>
             </div>
-            <div class="mt-5 border-t border-stone-100 pt-3 text-xs leading-5 text-stone-500">
-              Superficie que comprende desde valles frutales hasta punas andinas.
-            </div>
-          </div>
+            <p class="mt-5 text-[13px] leading-[1.55] text-[#6E6E73]">
+              Superficie que abarca desde valles frutales hasta punas andinas.
+            </p>
+          </article>
 
-          <!-- Stat 3: División Política (Capital, 2 CC.PP., 14 Anexos) -->
-          <div class="group flex flex-col justify-between rounded-3xl border-2 border-orange-300/80 bg-gradient-to-br from-white via-orange-50/20 to-amber-50/40 p-7 shadow-xl shadow-orange-950/5 transition-all duration-300 hover:-translate-y-2 hover:border-orange-500 hover:shadow-2xl hover:shadow-orange-950/15">
+          <article class="apple-bento-card flex flex-col justify-between p-7">
             <div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-md transition-transform duration-300 group-hover:scale-110">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F9ECEA] text-[#A43025]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.999-3.199a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
                 </svg>
               </div>
-              <p class="mt-5 text-xs font-black uppercase tracking-wider text-[#8c2d19]">División Política</p>
-              <h3 class="mt-1 text-xl font-black tracking-tight text-stone-950 sm:text-2xl">
-                Capital: Pontó
-              </h3>
-              <p class="mt-1 text-sm font-bold text-[#8c2d19]">
-                2 CC.PP. + 14 Anexos
-              </p>
+              <h3 class="mt-5 text-[24px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">Capital Pontó</h3>
+              <p class="mt-0.5 text-[15px] font-medium text-[#A43025]">2 CC.PP. + 14 Anexos</p>
             </div>
-            <div class="mt-5 flex flex-wrap gap-1.5 border-t border-orange-200/60 pt-3 text-[11px] font-bold text-stone-600">
-              <span class="rounded bg-orange-100/90 px-1.5 py-0.5 text-[#8c2d19]">1 Capital</span>
-              <span class="rounded bg-amber-100/90 px-1.5 py-0.5 text-[#7c2d12]">2 CC.PP.</span>
-              <span class="rounded bg-stone-100 px-1.5 py-0.5 text-stone-800">14 Anexos</span>
-            </div>
-          </div>
+            <p class="mt-5 text-[13px] leading-[1.55] text-[#6E6E73]">
+              1 Capital · 2 Centros Poblados · 14 Anexos comunales.
+            </p>
+          </article>
 
-          <!-- Stat 4: Ubicación Estratégica -->
-          <div class="group flex flex-col justify-between rounded-3xl border border-stone-200/90 bg-white p-7 shadow-xl shadow-stone-900/5 transition-all duration-300 hover:-translate-y-2 hover:border-orange-300 hover:shadow-2xl hover:shadow-orange-950/10">
+          <article class="apple-bento-card flex flex-col justify-between p-7">
             <div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-[#8c2d19] transition-transform duration-300 group-hover:scale-110">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F9ECEA] text-[#A43025]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                 </svg>
               </div>
-              <p class="mt-5 text-xs font-black uppercase tracking-wider text-[#8c2d19]">Cuenca Geográfica</p>
-              <h3 class="mt-1 text-2xl font-black tracking-tight text-stone-950">Río Puchca</h3>
-              <p class="text-sm font-bold text-stone-700">Margen Derecha</p>
+              <h3 class="mt-5 text-[24px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">Río Puchca</h3>
+              <p class="mt-0.5 text-[15px] font-medium text-[#A43025]">Margen Derecha</p>
             </div>
-            <div class="mt-5 border-t border-stone-100 pt-3 text-xs leading-5 text-stone-500">
+            <p class="mt-5 text-[13px] leading-[1.55] text-[#6E6E73]">
               Parte central de la provincia andina de Huari, Áncash.
-            </div>
-          </div>
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- BLOQUE 3: TOPONIMIA E IDENTIDAD DUAL (Diseño de dos tarjetas enfrentadas) -->
-    <section class="border-t border-stone-200/80 bg-white px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-14 text-center sm:text-left">
-          <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-[#fbf3ee] px-3.5 py-1 text-xs font-black uppercase tracking-wider text-[#8c2d19]">
-            <span class="h-2 w-2 rounded-full bg-orange-600"></span>
-            Toponimia e Identidad
-          </span>
-          <h2 class="mt-3 text-3xl font-black tracking-tight text-stone-950 sm:text-4xl lg:text-5xl">
-            El Origen del Nombre: Dos Raíces que Forjan Nuestra Identidad
+    <!-- BLOQUE 3: TOPONIMIA -->
+    <section class="bg-white px-5 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div class="mx-auto max-w-[1120px]">
+        <div data-fade-up class="mx-auto max-w-[760px] text-center">
+          <h2 class="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[48px]">
+            El Origen del Nombre
           </h2>
-          <p class="mt-3 max-w-3xl text-base leading-7 text-stone-600">
-            Nuestra denominación no proviene de una sola vertiente; en Pontó confluyen el legado lingüístico quechua y la memoria viva de la tradición oral que sobrevivió al aluvión.
+          <p class="mt-4 text-[17px] leading-[1.5] text-[#86868B]">
+            En Pontó confluyen el legado lingüístico quechua y la memoria viva de la tradición oral que sobrevivió al aluvión.
           </p>
         </div>
 
-        <!-- Dos Tarjetas Enfrentadas: Quechua vs Tradición Oral / Resiliencia -->
-        <div class="grid gap-8 md:grid-cols-2">
-          <!-- Tarjeta 1: Origen Etimológico Quechua ('Puntuu: Planta en floración') -->
-          <article class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-emerald-200/80 bg-gradient-to-br from-emerald-50/40 via-white to-orange-50/30 p-8 shadow-md transition-all duration-300 hover:-translate-y-2 hover:border-emerald-400 hover:shadow-2xl sm:p-10">
-            <div class="absolute right-0 top-0 h-32 w-32 translate-x-8 -translate-y-8 rounded-full bg-emerald-100/50 blur-2xl transition duration-500 group-hover:scale-150"></div>
+        <div class="mt-14 grid gap-6 md:grid-cols-2">
+          <article class="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-8 sm:p-10">
             <div>
-              <div class="flex items-center justify-between">
-                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 to-amber-100 text-emerald-800 shadow-inner transition-transform duration-300 group-hover:scale-110">
-                  <!-- SVG Planta floreciendo -->
-                  <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 0 1-9-9c0-4.97 4.03-9 9-9 3.5 0 6.54 1.99 8.04 4.91M12 21c4.97 0 9-4.03 9-9 0-1.12-.2-2.19-.58-3.18M12 21V9m0 0a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm0 0a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z" />
-                  </svg>
-                </div>
-                <span class="rounded-full border border-emerald-300/80 bg-emerald-50 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-emerald-800">
-                  Origen Etimológico Quechua
-                </span>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F9ECEA] text-[#A43025]">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 0 1-9-9c0-4.97 4.03-9 9-9 3.5 0 6.54 1.99 8.04 4.91M12 21c4.97 0 9-4.03 9-9 0-1.12-.2-2.19-.58-3.18M12 21V9m0 0a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm0 0a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z" />
+                </svg>
               </div>
-
-              <h3 class="mt-6 text-2xl font-black text-stone-950 sm:text-3xl">
-                Puntuu: <span class="bg-gradient-to-r from-emerald-700 to-amber-700 bg-clip-text text-transparent">Planta en Floración</span>
+              <h3 class="mt-6 text-[26px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+                Puntuu: <span class="text-[#A43025]">Planta en Floración</span>
               </h3>
-
-              <p class="mt-4 text-base leading-8 text-stone-600 sm:text-lg sm:leading-8">
-                En la lengua quechua originaria de nuestros Andes, el vocablo <strong class="text-emerald-950">"Puntuu"</strong> hace referencia directa al momento fértil en que la planta abre sus botones para florecer. Es un tributo directo a la fertilidad de nuestras quebradas, a los campos de cultivo y al ciclo perenne de renovación agraria que sustenta a nuestras familias campesinas.
+              <p class="mt-4 text-[15px] leading-[1.65] text-[#6E6E73]">
+                En la lengua quechua originaria de nuestros Andes, el vocablo <strong class="font-semibold text-[#1D1D1F]">«Puntuu»</strong> hace referencia directa al momento fértil en que la planta abre sus botones para florecer. Es un tributo a la fertilidad de nuestras quebradas y al ciclo perenne de renovación agraria.
               </p>
-
-              <div class="mt-6 space-y-2.5">
-                <div class="flex items-center gap-2.5 text-xs font-bold text-stone-700">
-                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-800">✓</span>
-                  <span>Símbolo de fertilidad y floración de la tierra</span>
-                </div>
-                <div class="flex items-center gap-2.5 text-xs font-bold text-stone-700">
-                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-800">✓</span>
-                  <span>Vínculo cósmico ancestral con la agricultura andina</span>
-                </div>
-              </div>
             </div>
-
-            <div class="mt-8 flex items-center gap-2 border-t border-emerald-100/80 pt-4 text-xs font-black uppercase tracking-wider text-emerald-800">
-              <span>Fertilidad y vida en flor</span>
-              <span aria-hidden="true">&rarr;</span>
-            </div>
+            <p class="mt-7 text-[13px] font-medium text-[#A43025]">Fertilidad y vida en flor</p>
           </article>
 
-          <!-- Tarjeta 2: Tradición Oral y Resiliencia ('Punta y el aluvión') -->
-          <article class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-orange-300/80 bg-gradient-to-br from-[#fff7ed] via-white to-amber-50/40 p-8 shadow-md transition-all duration-300 hover:-translate-y-2 hover:border-orange-500 hover:shadow-2xl sm:p-10">
-            <div class="absolute right-0 top-0 h-32 w-32 translate-x-8 -translate-y-8 rounded-full bg-orange-100/50 blur-2xl transition duration-500 group-hover:scale-150"></div>
+          <article class="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-8 sm:p-10">
             <div>
-              <div class="flex items-center justify-between">
-                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-100 via-amber-100 to-orange-200 text-[#8c2d19] shadow-inner transition-transform duration-300 group-hover:scale-110">
-                  <!-- SVG Montaña escarpada y fortaleza -->
-                  <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m3 20 8-14 3.5 6 2.5-4 4 12H3Z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m8.5 10.5 2.5 3.5 3-2" />
-                  </svg>
-                </div>
-                <span class="rounded-full border border-orange-300/80 bg-orange-50 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-[#8c2d19]">
-                  Tradición Oral e Histórica
-                </span>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F9ECEA] text-[#A43025]">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m3 20 8-14 3.5 6 2.5-4 4 12H3Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m8.5 10.5 2.5 3.5 3-2" />
+                </svg>
               </div>
-
-              <h3 class="mt-6 text-2xl font-black text-stone-950 sm:text-3xl">
-                Punta: <span class="bg-gradient-to-r from-orange-600 to-amber-700 bg-clip-text text-transparent">El Cerro y el Aluvión</span>
+              <h3 class="mt-6 text-[26px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+                Punta: <span class="text-[#A43025]">El Cerro y el Aluvión</span>
               </h3>
-
-              <p class="mt-4 text-base leading-8 text-stone-600 sm:text-lg sm:leading-8">
-                La tradición oral y la memoria colectiva guardan el recuerdo del cerro en forma de <strong class="text-[#8c2d19]">"Punta"</strong> situado junto a Pontó Viejo, el cual se mantuvo en pie tras el aluvión destructor. De esa pronunciación derivó el nombre con el que los sobrevivientes rebautizaron su temple, marcando el renacer de un pueblo que erigió en la roca su voluntad de vencer la adversidad.
+              <p class="mt-4 text-[15px] leading-[1.65] text-[#6E6E73]">
+                La tradición oral guarda el recuerdo del cerro en forma de <strong class="font-semibold text-[#1D1D1F]">«Punta»</strong> situado junto a Pontó Viejo, el cual permaneció en pie tras el aluvión destructor, marcando el renacer de un pueblo que erigió en la roca su voluntad de vencer la adversidad.
               </p>
-
-              <div class="mt-6 space-y-2.5">
-                <div class="flex items-center gap-2.5 text-xs font-bold text-stone-700">
-                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-orange-100 text-[#8c2d19]">✓</span>
-                  <span>Cerro en punta como faro de supervivencia territorial</span>
-                </div>
-                <div class="flex items-center gap-2.5 text-xs font-bold text-stone-700">
-                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-orange-100 text-[#8c2d19]">✓</span>
-                  <span>Memoria de Pontó Viejo y refundación del Pontó actual</span>
-                </div>
-              </div>
             </div>
-
-            <div class="mt-8 flex items-center gap-2 border-t border-orange-100 pt-4 text-xs font-black uppercase tracking-wider text-orange-800">
-              <span>Resiliencia y memoria histórica</span>
-              <span aria-hidden="true">&rarr;</span>
-            </div>
+            <p class="mt-7 text-[13px] font-medium text-[#A43025]">Resiliencia y memoria histórica</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- BLOQUE 4: SECCIÓN DE GEOGRAFÍA, LÍMITES CARDINALES Y ALTITUD (3,140 m s. n. m.) -->
-    <section class="border-t border-stone-200/80 bg-white px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-14 text-center sm:text-left">
-          <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-[#fbf3ee] px-3.5 py-1 text-xs font-black uppercase tracking-wider text-[#8c2d19]">
-            <span class="h-2 w-2 rounded-full bg-orange-600"></span>
-            Territorio y Espacio Físico
-          </span>
-          <h2 class="mt-3 text-3xl font-black tracking-tight text-stone-950 sm:text-4xl lg:text-5xl">
+    <!-- BLOQUE 4: GEOGRAFÍA, ALTITUD Y LÍMITES -->
+    <section class="bg-[#F5F5F7] px-5 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div class="mx-auto max-w-[1120px]">
+        <div data-fade-up class="mx-auto max-w-[740px] text-center">
+          <h2 class="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[48px]">
             Geografía, Altitud y Límites
           </h2>
-          <p class="mt-3 max-w-2xl text-base leading-7 text-stone-600">
-            Localización geográfica de Pontó en la provincia de Huari, altitud de referencia y delimitación con los distritos limítrofes.
+          <p class="mt-4 text-[17px] leading-[1.5] text-[#86868B]">
+            Localización de Pontó en la provincia de Huari, altitud oficial y delimitación con los distritos vecinos.
           </p>
         </div>
 
-        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <!-- Columna Izquierda: Ficha Geográfica, Altitud e Indicador UTM (5 cols) -->
+        <div class="mt-14 grid items-start gap-6 lg:grid-cols-12">
           <div class="space-y-6 lg:col-span-5">
-            <!-- Indicador Visual Especial de Altitud (3,140 m s. n. m.) -->
-            <div class="rounded-3xl border-2 border-amber-300/90 bg-gradient-to-br from-amber-500/10 via-orange-500/10 to-white p-7 shadow-sm">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3.5">
-                  <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 text-xl font-black text-stone-950 shadow-md">
-                    🏔️
-                  </div>
-                  <div>
-                    <p class="text-xs font-black uppercase tracking-wider text-[#7c2d12]">Altitud Oficial</p>
-                    <h4 class="text-3xl font-black tracking-tight text-stone-950">3,140 <span class="text-base font-bold text-stone-600">m s. n. m.</span></h4>
-                  </div>
-                </div>
-                <span class="rounded-xl border border-amber-300 bg-amber-100/90 px-3 py-1 text-xs font-black text-[#7c2d12]">
-                  Piso Quechua
-                </span>
-              </div>
-              <p class="mt-4 text-xs leading-6 text-stone-600">
-                Ubicado a 3,140 metros sobre el nivel del mar, Pontó goza de un microclima templado privilegiado en el Callejón de Conchucos, permitiendo una agricultura variada entre frutales de valle y tubérculos de altura.
+            <div class="rounded-[28px] bg-white p-8">
+              <h3 class="text-[32px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+                3,140 <span class="text-[16px] font-medium text-[#A43025]">m s. n. m.</span>
+              </h3>
+              <p class="mt-3 text-[14px] leading-[1.6] text-[#6E6E73]">
+                Ubicado en Piso Quechua, Pontó goza de un microclima templado en el Callejón de Conchucos, ideal para frutales de valle y tubérculos de altura.
               </p>
             </div>
 
-            <!-- Ubicación Provincial -->
-            <div class="rounded-3xl border border-stone-200/90 bg-[#fdfaf8] p-7 shadow-sm">
-              <div class="flex items-center gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-[#8c2d19]">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                  </svg>
-                </span>
-                <div>
-                  <h3 class="text-lg font-black text-stone-950">Ubicación Provincial</h3>
-                  <p class="text-xs text-stone-500">Provincia de Huari · Áncash</p>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm leading-7 text-stone-600">
-                El distrito de Pontó se ubica en la <strong>parte central de la provincia de Huari</strong>, asentado en la <strong>margen derecha del río Puchca</strong>. Su geografía integra fértiles quebradas para frutales y amplias mesetas agrícolas.
+            <div class="rounded-[28px] bg-white p-8">
+              <h3 class="text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Ubicación Provincial</h3>
+              <p class="mt-2.5 text-[14px] leading-[1.6] text-[#6E6E73]">
+                Situado en la parte central de la provincia de Huari, asentado en la margen derecha del río Puchca.
               </p>
-
-              <div class="mt-6 flex flex-wrap gap-2 text-xs font-bold text-stone-700">
-                <span class="rounded-lg bg-orange-100/70 px-3 py-1.5 text-[#8c2d19]">📍 Huari Central</span>
-                <span class="rounded-lg bg-amber-100/70 px-3 py-1.5 text-[#7c2d12]">🌊 Río Puchca</span>
-                <span class="rounded-lg bg-stone-200/70 px-3 py-1.5 text-stone-800">🏔️ 3,140 m s. n. m.</span>
-              </div>
             </div>
 
-            <!-- Ficha Técnica de Coordenadas UTM -->
-            <div class="rounded-3xl border border-[#7c2d12]/40 bg-gradient-to-br from-[#240e08] to-[#3a1309] p-7 text-white shadow-xl">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
-                  <span class="text-xs font-black uppercase tracking-widest text-amber-300">Posicionamiento Geodésico</span>
-                </div>
-                <span class="font-mono text-xs text-stone-400">UTM WGS-84</span>
-              </div>
-
-              <h4 class="mt-4 text-xl font-black text-white">Coordenadas Técnicas</h4>
-              <p class="mt-1 text-xs text-stone-300">Datos cartográficos georreferenciados del distrito:</p>
+            <div class="rounded-[28px] bg-[#1D1D1F] p-8 text-[#F5F5F7]">
+              <h3 class="text-[20px] font-semibold tracking-[-0.02em] text-[#F5F5F7]">Coordenadas Técnicas</h3>
+              <p class="mt-1 text-[13px] text-[#86868B]">Datos cartográficos georreferenciados (UTM WGS-84):</p>
 
               <div class="mt-5 grid grid-cols-2 gap-3">
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Zona Geográfica</p>
-                  <p class="mt-1 font-mono text-xl font-black tracking-tight text-white">18 L</p>
-                  <p class="mt-0.5 text-[10px] text-stone-400">Zona UTM</p>
+                <div class="rounded-2xl bg-white/[0.06] p-4">
+                  <p class="text-[11px] font-medium text-[#86868B]">Zona UTM</p>
+                  <p class="mt-1 font-mono text-[20px] font-semibold text-white">18 L</p>
                 </div>
-
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Coordenada Este</p>
-                  <p class="mt-1 font-mono text-xl font-black tracking-tight text-white">0279932</p>
-                  <p class="mt-0.5 text-[10px] text-stone-400">Metros Este</p>
+                <div class="rounded-2xl bg-white/[0.06] p-4">
+                  <p class="text-[11px] font-medium text-[#86868B]">Este</p>
+                  <p class="mt-1 font-mono text-[20px] font-semibold text-white">0279932</p>
                 </div>
-
-                <div class="col-span-2 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-                  <div class="flex items-center justify-between">
-                    <div>
-                      <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Coordenada Norte</p>
-                      <p class="mt-1 font-mono text-xl font-black tracking-tight text-white">8968475</p>
-                    </div>
-                    <span class="rounded-lg bg-amber-400/20 px-2.5 py-1 text-xs font-mono font-bold text-amber-300">
-                      UTM 8968475
-                    </span>
-                  </div>
+                <div class="col-span-2 rounded-2xl bg-white/[0.06] p-4">
+                  <p class="text-[11px] font-medium text-[#86868B]">Norte</p>
+                  <p class="mt-1 font-mono text-[20px] font-semibold text-white">8968475</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Columna Derecha: Rosa de Límites Cardinales (7 cols) -->
           <div class="lg:col-span-7">
-            <div class="rounded-3xl border border-stone-200/90 bg-[#faf6f2] p-7 shadow-sm sm:p-9">
-              <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                <div>
-                  <h3 class="text-2xl font-black text-stone-950">Límites Cardinales</h3>
-                  <p class="mt-1 text-sm text-stone-600">Demarcación territorial que circunda los 118.29 km² del distrito:</p>
-                </div>
-                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-stone-950 shadow-md">
-                  <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-                  </svg>
-                </div>
-              </div>
+            <div class="rounded-[28px] bg-white p-8 sm:p-10">
+              <h3 class="text-[26px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">Límites Cardinales</h3>
+              <p class="mt-2 text-[15px] text-[#86868B]">
+                Demarcación territorial que circunda los 118.29 km² del distrito:
+              </p>
 
-              <!-- Grilla de los 4 rumbos -->
-              <div class="mt-8 grid gap-4 sm:grid-cols-2">
+              <div class="mt-7 grid gap-4 sm:grid-cols-2">
                 {limitesCardinales.map((limite) => (
-                  <article class={`group relative flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${limite.cardBorder}`}>
-                    <div>
-                      <div class="flex items-center justify-between">
-                        <span class={`flex h-8 w-8 items-center justify-center rounded-xl text-sm font-black shadow-xs ${limite.badgeClass}`}>
-                          {limite.sigla}
-                        </span>
-                        <span class="text-xs font-black uppercase tracking-wider text-stone-400">
-                          Rumbo {limite.rumbo}
-                        </span>
-                      </div>
-
-                      <h4 class={`mt-4 text-base font-black ${limite.accentText}`}>
-                        {limite.distrito}
-                      </h4>
-
-                      <p class="mt-1 text-xs font-bold text-stone-700">
-                        {limite.jurisdiccion}
-                      </p>
-
-                      <p class="mt-2 text-xs leading-5 text-stone-500">
-                        {limite.detalle}
-                      </p>
-                    </div>
-
-                    <div class="mt-4 flex items-center gap-1 border-t border-stone-100 pt-3 text-[11px] font-bold text-stone-400 group-hover:text-stone-900 transition-colors">
-                      <span>Límite distrital</span>
-                      <span aria-hidden="true">&rarr;</span>
-                    </div>
+                  <article class="rounded-[20px] bg-[#F5F5F7] p-5">
+                    <h4 class="text-[16px] font-semibold text-[#A43025]">
+                      {limite.rumbo}: {limite.distrito}
+                    </h4>
+                    <p class="mt-1 text-[13px] font-medium text-[#1D1D1F]">{limite.jurisdiccion}</p>
+                    <p class="mt-2 text-[13px] leading-[1.55] text-[#6E6E73]">{limite.detalle}</p>
                   </article>
                 ))}
               </div>
 
-              <!-- Síntesis territorial -->
-              <div class="mt-6 rounded-2xl border border-orange-200/80 bg-white p-4 text-xs leading-6 text-stone-600">
-                <strong class="font-black text-[#8c2d19]">Conexión Estratégica:</strong> Pontó limita al norte con Aczo (Antonio Raymondi), al sur con Chana, al este con Huacachi y al oeste con la triple vecindad de Cajay, Rahuapampa y Huachis, conformando un enclave interdistrital de vital importancia agropecuaria.
-              </div>
+              <p class="mt-6 rounded-[18px] bg-[#F9ECEA] p-4 text-[13px] leading-[1.6] text-[#6E6E73]">
+                <strong class="font-semibold text-[#A43025]">Conexión estratégica:</strong> Pontó limita al norte con Aczo (Antonio Raymondi), al sur con Chana, al este con Huacachi y al oeste con Cajay, Rahuapampa y Huachis.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BLOQUE 5: ORGANIZACIÓN TERRITORIAL (Capital destacada + 2 CC.PP. + 14 Anexos en Pills) -->
-    <section class="border-t border-stone-200/80 bg-[#fbf7f4] px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-14 text-center sm:text-left">
-          <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-[#fbf3ee] px-3.5 py-1 text-xs font-black uppercase tracking-wider text-[#8c2d19]">
-            <span class="h-2 w-2 rounded-full bg-orange-600"></span>
-            Estructura y Jerarquía Política
-          </span>
-          <h2 class="mt-3 text-3xl font-black tracking-tight text-stone-950 sm:text-4xl lg:text-5xl">
-            Organización Territorial del Distrito
+    <!-- BLOQUE 5: ORGANIZACIÓN TERRITORIAL -->
+    <section class="bg-white px-5 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div class="mx-auto max-w-[1120px] space-y-10">
+        <div data-fade-up class="mx-auto max-w-[740px] text-center">
+          <h2 class="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[48px]">
+            Organización Territorial
           </h2>
-          <p class="mt-3 max-w-3xl text-base leading-7 text-stone-600">
-            Estructura política articulada en torno a su <strong class="text-stone-900">Capital Pontó</strong>, <strong class="text-stone-900">2 Centros Poblados</strong> y <strong class="text-stone-900">14 Anexos</strong> comunales.
+          <p class="mt-4 text-[17px] leading-[1.5] text-[#86868B]">
+            Articulada en torno a su <strong class="font-semibold text-[#1D1D1F]">Capital Pontó</strong>, <strong class="font-semibold text-[#1D1D1F]">2 Centros Poblados</strong> y <strong class="font-semibold text-[#1D1D1F]">14 Anexos</strong>.
           </p>
         </div>
 
-        <!-- NIVEL 1: LA CAPITAL DISTRITAL (PONTÓ) - DESTACADA VISUALMENTE PRIMERO -->
-        <div class="mb-12">
-          <div class="flex items-center gap-2">
-            <span class="flex h-3 w-3 items-center justify-center rounded-full bg-orange-600">
-              <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
-            </span>
-            <h3 class="text-xs font-black uppercase tracking-[0.22em] text-[#8c2d19]">
-              Nivel 1: Sede de Gobierno y Corazón Comunal
-            </h3>
-          </div>
-
-          <div class="mt-4 overflow-hidden rounded-3xl border-2 border-orange-400/80 bg-gradient-to-br from-[#240e08] via-[#3a1309] to-[#5a1b0d] p-8 text-white shadow-2xl shadow-orange-950/20 sm:p-10">
-            <div class="grid items-center gap-8 lg:grid-cols-12">
-              <div class="space-y-4 lg:col-span-8">
-                <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/15 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-amber-300 backdrop-blur-md">
-                  ★ Capital del Distrito
-                </div>
-
-                <h4 class="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
-                  {capital.nombre}
-                </h4>
-
-                <p class="max-w-2xl text-sm leading-7 text-stone-200 sm:text-base sm:leading-8">
-                  {capital.descripcion}
-                </p>
-
-                <div class="flex flex-wrap gap-2.5 pt-2">
-                  {capital.atributos.map((item) => (
-                    <span class="rounded-xl border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-amber-200 backdrop-blur-sm">
-                      ✓ {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Cuadro lateral con altitud 3,140 m s. n. m. -->
-              <div class="rounded-2xl border border-amber-400/30 bg-white/10 p-6 text-center backdrop-blur-md lg:col-span-4">
-                <p class="text-[11px] font-black uppercase tracking-widest text-amber-300">Altitud Capital</p>
-                <p class="mt-2 text-3xl font-black text-white">{capital.altitud}</p>
-                <p class="mt-3 text-xs leading-5 text-stone-300">
-                  Meseta segura fundada tras la tragedia de Pontó Viejo, erigida como centro de gobernanza y futuro.
-                </p>
-              </div>
+        <!-- Capital -->
+        <div class="rounded-[28px] bg-[#1D1D1F] p-8 text-[#F5F5F7] sm:p-11">
+          <div class="grid items-center gap-8 lg:grid-cols-12">
+            <div class="space-y-4 lg:col-span-8">
+              <h3 class="text-[32px] font-semibold tracking-[-0.03em] text-white sm:text-[42px]">
+                Capital {capital.nombre}
+              </h3>
+              <p class="max-w-2xl text-[15px] leading-[1.65] text-[#A1A1A6]">
+                {capital.descripcion}
+              </p>
+              <p class="text-[13px] font-medium text-[#F9ECEA]">
+                {capital.atributos.join(' · ')}
+              </p>
+            </div>
+            <div class="rounded-[22px] bg-white/[0.06] p-6 text-center lg:col-span-4">
+              <p class="text-[30px] font-semibold tracking-[-0.03em] text-white">{capital.altitud}</p>
+              <p class="mt-2 text-[13px] leading-[1.5] text-[#86868B]">
+                Meseta segura fundada tras la reubicación desde Pontó Viejo.
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- NIVEL 2: LOS 2 CENTROS POBLADOS (SAN MIGUEL Y CONIN) -->
-        <div class="mb-12">
-          <div class="flex items-center gap-2">
-            <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
-            <h3 class="text-xs font-black uppercase tracking-[0.22em] text-[#7c2d12]">
-              Nivel 2: Centros Poblados (2 CC.PP.)
-            </h3>
-          </div>
-
-          <div class="mt-4 grid gap-6 sm:grid-cols-2">
+        <!-- 2 Centros Poblados -->
+        <div>
+          <h3 class="text-[24px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">Centros Poblados</h3>
+          <div class="mt-5 grid gap-6 sm:grid-cols-2">
             {centrosPoblados.map((cp) => (
-              <div class="group flex flex-col justify-between rounded-3xl border-2 border-amber-300/80 bg-white p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-500 hover:shadow-xl">
+              <div class="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-8">
                 <div>
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-black text-[#7c2d12]">
-                      ★ {cp.tipo}
-                    </span>
-                    <span class="rounded-lg bg-stone-100 px-2.5 py-1 text-[11px] font-bold text-stone-500">
-                      {cp.zona}
-                    </span>
-                  </div>
-
-                  <h4 class="mt-5 text-2xl font-black text-stone-950 group-hover:text-[#7c2d12] transition-colors">
-                    {cp.nombre}
-                  </h4>
-
-                  <p class="mt-2 text-sm leading-6 text-stone-600">
-                    {cp.descripcion}
-                  </p>
+                  <h4 class="text-[26px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">{cp.nombre}</h4>
+                  <p class="mt-2.5 text-[15px] leading-[1.6] text-[#6E6E73]">{cp.descripcion}</p>
                 </div>
-
-                <div class="mt-6 flex items-center gap-2 border-t border-stone-100 pt-4 text-xs font-black uppercase tracking-wider text-amber-800">
-                  <span>Cabecera Comunal</span>
-                  <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
-                </div>
+                <p class="mt-6 text-[13px] font-medium text-[#A43025]">{cp.zona} · Cabecera Comunal</p>
               </div>
             ))}
           </div>
         </div>
 
-        <!-- NIVEL 3: LOS 14 ANEXOS COMUNALES (Pills y Badges de Tierra Colorada) -->
-        <div class="rounded-3xl border border-stone-200/90 bg-white p-7 shadow-sm sm:p-10">
-          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="h-2.5 w-2.5 rounded-full bg-orange-600"></span>
-                <h3 class="text-xs font-black uppercase tracking-[0.22em] text-[#8c2d19]">
-                  Nivel 3: Anexos Comunales (14 Comunidades)
-                </h3>
-              </div>
-              <p class="mt-1 text-xs text-stone-500">
-                Pasa el cursor sobre cada etiqueta para conocer los caseríos y comunidades del distrito:
-              </p>
-            </div>
-            <span class="inline-flex shrink-0 items-center rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-black text-[#8c2d19]">
-              14 Anexos Registrados
-            </span>
-          </div>
+        <!-- 14 Anexos -->
+        <div class="rounded-[28px] bg-[#F5F5F7] p-8 sm:p-10">
+          <h3 class="text-[24px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">14 Anexos Comunales</h3>
+          <p class="mt-1.5 text-[15px] text-[#86868B]">
+            Comunidades y caseríos que conforman el distrito de Pontó:
+          </p>
 
-          <div class="mt-8 flex flex-wrap gap-2.5 sm:gap-3">
+          <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {anexos.map((anexo, index) => (
-              <div
-                class="group flex cursor-default items-center gap-2.5 rounded-2xl border border-orange-200/90 bg-gradient-to-r from-[#faede6] to-[#fbf2ec] px-4 py-2.5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-orange-400 hover:bg-gradient-to-r hover:from-orange-100 hover:to-amber-100 hover:shadow-md"
-              >
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-black text-[#8c2d19] shadow-xs group-hover:bg-[#8c2d19] group-hover:text-white transition-colors">
+              <div class="flex items-center gap-3 rounded-[18px] bg-white px-4 py-3.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F9ECEA] text-[11px] font-semibold text-[#A43025]">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-
-                <span class="text-sm font-black text-stone-900 group-hover:text-[#8c2d19] transition-colors">
-                  {anexo.nombre}
-                </span>
-
-                <span class="rounded-lg bg-white/70 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-stone-500 group-hover:bg-white group-hover:text-[#8c2d19] transition-colors">
-                  {anexo.detalle}
-                </span>
+                <div class="min-w-0">
+                  <p class="truncate text-[15px] font-semibold text-[#1D1D1F]">{anexo.nombre}</p>
+                  <p class="truncate text-[12px] text-[#86868B]">{anexo.detalle}</p>
+                </div>
               </div>
             ))}
           </div>
 
-          <div class="mt-8 rounded-2xl border border-amber-200 bg-[#fffbf7] p-5 text-xs leading-6 text-stone-700">
-            <div class="flex items-start gap-3">
-              <span class="text-xl">📍</span>
-              <p>
-                <strong class="font-black text-stone-900">Nota Histórica sobre el Anexo de Pontó Viejo:</strong> Es el asentamiento donde floreció la comunidad antes del trágico aluvión. Hoy perdura como anexo histórico y memoria viva del distrito, diferenciado de la actual capital Pontó.
-              </p>
-            </div>
-          </div>
+          <p class="mt-7 rounded-[18px] bg-white p-5 text-[13px] leading-[1.6] text-[#6E6E73]">
+            <strong class="font-semibold text-[#1D1D1F]">Nota histórica sobre Pontó Viejo:</strong> Es el asentamiento original antes del aluvión. Hoy perdura como anexo histórico y memoria viva del distrito, diferenciado de la actual capital Pontó.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- BLOQUE 6: MEMORIA VIVA Y MURALISMO (Conexión entre historia y futuro) -->
-    <section class="border-t border-stone-200/80 bg-white px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-[#fbf3ee] px-3.5 py-1 text-xs font-black uppercase tracking-wider text-[#8c2d19]">
-              <span class="h-2 w-2 rounded-full bg-orange-600"></span>
-              Cultura Viva y Muralismo
-            </span>
+    <!-- BLOQUE 6: CULTURA VIVA Y MURALISMO -->
+    <section class="bg-[#F5F5F7] px-5 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div class="mx-auto grid max-w-[1120px] items-center gap-12 lg:grid-cols-2">
+        <div>
+          <h2 class="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[44px]">
+            Pukapacha: Los Muros que Cuentan Nuestra Historia
+          </h2>
+          <p class="mt-5 text-[16px] leading-[1.65] text-[#6E6E73]">
+            La memoria del aluvión, el origen del cerro «Punta», la floración del «Puntuu» y la hermandad de nuestros 14 anexos cobran vida en el <strong class="font-semibold text-[#1D1D1F]">Festival de Arte con Identidad</strong>. Los muros de adobe de Pontó se han transformado en lienzos comunales a cielo abierto.
+          </p>
 
-            <h2 class="mt-4 text-3xl font-black tracking-tight text-stone-950 sm:text-4xl lg:text-5xl">
-              Pukapacha: Los Muros que Cuentan Nuestra Historia
-            </h2>
-
-            <p class="mt-6 text-base leading-8 text-stone-600 sm:text-lg sm:leading-8">
-              La memoria del aluvión, el origen del cerro "Punta", la floración del "Puntuu" y la hermandad de nuestros 14 anexos cobran vida en el <strong class="text-stone-900">Festival de Arte con Identidad</strong>. Los muros de adobe de Pontó se han transformado en lienzos comunales donde la tradición, la agricultura y la visión de progreso se plasman a cielo abierto.
-            </p>
-
-            <div class="mt-8 flex flex-wrap gap-2.5">
-              <span class="rounded-xl border border-stone-200 bg-[#faf6f2] px-3.5 py-2 text-xs font-bold text-stone-800">
-                🎨 Murales sobre muros de adobe
-              </span>
-              <span class="rounded-xl border border-stone-200 bg-[#faf6f2] px-3.5 py-2 text-xs font-bold text-stone-800">
-                🌱 Resiliencia y orgullo comunal
-              </span>
-              <span class="rounded-xl border border-stone-200 bg-[#faf6f2] px-3.5 py-2 text-xs font-bold text-stone-800">
-                🤝 14 anexos y 2 CC.PP. unidos
-              </span>
-            </div>
-
-            <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="/propuestas"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-600 via-amber-600 to-[#b4432a] px-6 py-3.5 text-sm font-black text-white shadow-xl shadow-orange-950/20 transition-all duration-300 hover:scale-105 hover:brightness-110 focus:outline-2 focus:outline-offset-2 focus:outline-orange-500"
-              >
-                Conoce las Propuestas Técnicas &rarr;
-              </a>
-              <a
-                href="/participa"
-                class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-stone-800 bg-white px-6 py-3.5 text-sm font-black text-stone-950 shadow-sm transition-all duration-300 hover:scale-105 hover:bg-stone-900 hover:text-white"
-              >
-                Suma tu Propuesta Comunal
-              </a>
-            </div>
+          <div class="mt-9 flex flex-wrap items-center gap-5">
+            <a href="/propuestas" class="apple-pill">
+              Conoce las propuestas
+            </a>
+            <a
+              href="/encuesta-prioridades"
+              class="inline-flex items-center gap-1 text-[15px] font-medium text-[#A43025] transition-colors hover:text-[#84231A] hover:underline"
+            >
+              <span>Participar en la encuesta</span>
+              <span aria-hidden="true" class="text-[18px] leading-none">›</span>
+            </a>
           </div>
+        </div>
 
-          <div class="relative mx-auto w-full max-w-lg lg:max-w-none">
-            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-orange-500/20 via-amber-400/20 to-red-500/20 blur-xl"></div>
-            <div class="relative aspect-[4/3] overflow-hidden rounded-3xl border border-orange-200/80 bg-stone-950 shadow-2xl">
-              <img
-                src="/images/ponto-arte-identidad.jpg"
-                alt="Mural comunal del Festival de Arte con Identidad en Pontó, Huari, Áncash"
-                class="h-full w-full object-cover transition duration-700 hover:scale-105"
-                loading="lazy"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent"></div>
-              
-              <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <span class="inline-flex rounded-full bg-amber-400/20 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-amber-300 backdrop-blur-md">
-                  Murales de Pontó · Tierra Colorada
-                </span>
-                <p class="mt-2 text-lg font-black text-white sm:text-xl">
-                  Lienzos de adobe que retratan la memoria viva de nuestra gente
-                </p>
-                <p class="mt-1 text-xs text-stone-300">
-                  Festival de Arte con Identidad · Creado por manos pontoninas
-                </p>
-              </div>
-            </div>
-          </div>
+        <div class="overflow-hidden rounded-[28px] bg-[#1D1D1F]">
+          <img
+            src="/images/carousel-muralismo.jpg"
+            alt="Mural comunal sobre muros de adobe del Festival de Arte con Identidad en Pontó"
+            class="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          />
         </div>
       </div>
     </section>
